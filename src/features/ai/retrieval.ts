@@ -1,0 +1,31 @@
+export interface Source { id: string; title: string; text: string; href: string }
+export interface Match extends Source { score: number }
+const tokens = (s: string): string[] => Array.from(s.normalize('NFKC').toLocaleLowerCase().replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').match(/[\p{L}\p{N}]+/gu) ?? [])
+export function chunkText(text: string, size = 90, overlap = 15): string[] {
+  if (!Number.isInteger(size) || size < 2 || overlap < 0 || overlap >= size) throw new Error('Invalid chunk settings')
+  const words = text.trim().split(/\s+/).filter(Boolean)
+  const chunks: string[] = []
+  for (let i = 0; i < words.length; i += size - overlap) {
+    chunks.push(words.slice(i, i + size).join(' '))
+    if (i + size >= words.length) break
+  }
+  return chunks
+}
+// Lexical retrieval: real local computation, deliberately not called embeddings.
+export function retrieve(query: string, sources: Source[], limit = 3): Match[] {
+  const terms = [...new Set(tokens(query))].filter(t => t.length > 1)
+  if (!terms.length) return []
+  return sources.map(source => {
+    const words = tokens(source.title + ' ' + source.text)
+    const found = terms.reduce((n, term) => n + (words.includes(term) ? 1 : 0), 0)
+    return { ...source, score: found / terms.length }
+  }).filter(s => s.score > 0).sort((a, b) => b.score - a.score).slice(0, limit)
+}
+export function cosine(a: number[], b: number[]): number {
+  if (!a.length || a.length !== b.length || [...a, ...b].some(x => !Number.isFinite(x))) throw new Error('Invalid vectors')
+  const norm = Math.hypot(...a) * Math.hypot(...b)
+  return norm ? a.reduce((n, x, i) => n + x * b[i], 0) / norm : 0
+}
+export function contextFor(matches: Source[]): string {
+  return matches.map((s, i) => `[${i + 1}] ${s.title}\n${s.text.slice(0, 2500)}`).join('\n\n').slice(0, 10000)
+}
