@@ -1,0 +1,36 @@
+# Static portfolio architecture
+
+Approved 2026-12-02. This supersedes the mandatory backend proposal. Work only in this independent checkout. Preserve English, Persian and German (RTL/LTR). English is the default professional language.
+
+## Runtime
+
+Static HTML/CSS/JavaScript served by GitHub Pages. React + Vite and existing build-time prerendering remain. Build-time Node is tooling, not a deployed Node server. New interactive modules use TypeScript; migrate existing JS progressively rather than replacing verified content. Three.js is lazy-loaded directly for cinematic scenes; a second renderer framework is unnecessary initially. Keep Three.js, scene lifecycle, retrieval, provider requests and React UI separated. Main HTML and navigation work independently of WebGL. Use reduced-motion and low-power fallbacks, capped pixel ratio, pause offscreen/in background and dispose GPU resources.
+
+## Modules
+
+`src/scenes/`: AI core, neural network, vector space and architecture scenes.
+`src/features/ai/`: provider abstraction, request monitoring, local retrieval and controlled tools.
+`src/pages/`: meaningful prerendered pages, AI Lab and architecture explorer.
+`src/data/`: centralized verified content and translated project case studies.
+
+## Execution modes
+
+Browser-local: chunking, text matching, context assembly, measured elapsed time, allowlisted portfolio tools, architecture navigation, cosine similarity on explicitly labeled demo vectors.
+Educational simulation: illustrative neural signals, RAG/agent stage animations, sample vectors and prompt previews. Never label lexical matching as embedding search or sample vectors as real model embeddings.
+External API: optional model generation, actual streaming and tool calling where supported, optional embedding requests. Users choose provider/model and explicitly submit each request; no automatic billed calls. Only show token counts returned by the provider. Provider/model capabilities vary. Keep missing or unsupported values unavailable, not zero.
+
+Ask Erfan grounds context in local verified portfolio data with source references. With no provider it offers retrieved excerpts, not a pretend LLM answer. The RAG playground has real local chunking/retrieval, an optional API answer and clear stage boundaries. A local deterministic workflow is not an autonomous agent. Only mark model-driven tool calling when a real response requests an allowlisted tool and the browser executes it.
+
+## Providers and persistence
+
+Interchangeable OpenAI/Groq/compatible HTTP adapters. HTTPS endpoints, AbortController, bounded context/output, explicit streaming, model-specific temperature/token options and neutral error handling. Direct browser requests require provider CORS; if blocked report it without no-cors, public proxies or silent simulation. Keys are configurable, never committed. Default to in-memory keys with clear/reset controls; persistence needs explicit opt-in and disclosure. Browser counters are convenience controls, not enforceable global quotas. Set provider-side spend limits for shared keys.
+
+No remote database. Static content and temporary browser memory suffice. Preferences may use localStorage; conversations/documents are session-only unless a feature explicitly offers local persistence.
+
+## Contact
+
+Latest user decision: retain existing email and mailto composer as the primary experience. No external form service, account creation or paid dependency. Previous direct-submission preference is superseded.
+
+## Hosting
+
+Keep existing language/project paths. Generate actual HTML per route; do not rely on an SPA 404 workaround for known pages. Staging is noindex. Canonical origin, base path and indexing are configurable. Preview path hosting requires both asset and router base handling. No deployment, DNS change or push is authorized.

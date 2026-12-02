@@ -1,0 +1,193 @@
+# IMPORTANT ARCHITECTURE UPDATE — NO PERSONAL SERVER / STATIC HOSTING
+
+There is an important update to the project requirements. Please revise your implementation plan and architecture accordingly.
+
+## 1. My Available Infrastructure
+
+I currently have:
+
+- My personal domain: https://erfanmohammadi.ir
+- GitHub account and repository
+- No personal VPS
+- No dedicated server
+- No traditional backend hosting
+- No separately hosted database
+
+The website must therefore be designed primarily as a **static, frontend-based application** that can be deployed through GitHub Pages and connected to my custom domain.
+
+You may also consider free static hosting platforms such as Cloudflare Pages or Vercel if they offer meaningful advantages, but do not assume I have a paid server or backend infrastructure.
+
+Do not introduce a mandatory Django, FastAPI, Node.js server, PostgreSQL server, or other continuously running backend.
+
+## 2. Preserve the Original Project
+
+The original website and repository must remain completely untouched.
+
+Continue all work inside the independent new project folder created for Portfolio V2.
+
+Do not modify, replace, deploy, or push anything to the original repository or live website without my explicit approval.
+
+## 3. Frontend-First Architecture
+
+Design the application so that the majority of its functionality runs directly in the browser.
+
+Preferred technologies:
+
+- React
+- TypeScript
+- Vite
+- Three.js
+- React Three Fiber
+- Drei
+- GSAP
+- Framer Motion
+
+Choose the appropriate stack after reviewing the existing project and considering GitHub Pages compatibility.
+
+The following features must work without requiring my own backend:
+
+- Cinematic 3D AI Universe
+- Neural Network Visualization
+- Embeddings and Vector Space Visualization
+- RAG Pipeline Visualization
+- AI Agent Workflow Visualization
+- Software Architecture Explorer
+- Interactive Portfolio and Project Details
+- Career Timeline
+- Prompt Engineering Lab
+- Local Demo Data and Interactive Experiments
+- English and Persian languages
+- Responsive navigation and layouts
+
+Use static JSON files and browser-side processing wherever appropriate.
+
+## 4. Direct AI API Integration
+
+I am willing to accept the risk of exposing API keys publicly.
+
+Therefore, do not reject direct browser-to-API integration solely because API keys can be extracted from frontend code.
+
+I want the possibility of directly connecting to external AI providers such as:
+
+- OpenAI API
+- Groq API
+- Other compatible LLM APIs
+
+Implement a clean provider abstraction so that the AI provider can be changed without rewriting the application.
+
+Where technically supported, provide:
+
+- Direct browser API requests
+- Streaming responses
+- Model selection
+- Temperature controls
+- Token limits
+- Prompt editing
+- System prompt configuration
+- Error handling
+- Request status
+- Token usage when available
+- Latency measurement
+
+API keys must be configurable rather than hardcoded into source files.
+
+If a browser-based request requires special provider configuration or CORS support, explain the limitation and implement the best working alternative.
+
+Do not assume that every provider supports browser requests.
+
+## 5. AI Features Without a Personal Backend
+
+Adapt the previously requested AI features:
+
+### Ask Erfan
+A personal AI assistant that can answer questions about my profile, skills, projects, and experience.
+
+Use local portfolio data as its knowledge source. Where feasible, implement lightweight retrieval and context assembly in the browser before sending the prompt to an LLM provider.
+
+### RAG Playground
+Build an educational and interactive RAG demonstration.
+
+Use browser-side document parsing, chunking, retrieval, and embedding approaches where technically feasible.
+
+Distinguish between actual LLM/API operations and local simulations.
+
+### Semantic Search
+Implement browser-based semantic search where feasible, using compatible embedding models or precomputed embeddings.
+
+If a fully local implementation is too large or impractical, provide a lighter implementation and document its limitations.
+
+### AI Agent Playground
+Implement controlled browser-side workflows and direct API calls where feasible.
+
+Never expose unrestricted access to the user's local files, browser internals, or external systems.
+
+Clearly distinguish between a simulated agent workflow and a real tool-calling workflow.
+
+### Prompt Engineering Lab
+Make this feature fully interactive, with actual provider requests when configured.
+
+## 6. Database and Persistence
+
+Do not require a remote database.
+
+Use:
+
+- Static JSON for portfolio content
+- Browser memory for temporary state
+- localStorage or IndexedDB where appropriate for user preferences and local demo data
+
+Do not store sensitive API keys in the repository.
+
+If users configure their own API key, explain that browser-side storage is not secure and allow them to clear it.
+
+## 7. Deployment Compatibility
+
+The project must be buildable and deployable as a static website.
+
+Prepare:
+
+- Production build
+- GitHub Pages deployment configuration
+- Custom domain configuration for erfanmohammadi.ir
+- Correct asset paths
+- SPA routing compatibility
+- HTTPS compatibility
+- Environment configuration
+- Deployment documentation
+- Rollback instructions
+
+Do not deploy or change DNS settings yet.
+
+## 8. Cost and Resource Constraints
+
+My preferred approach is to keep hosting and infrastructure costs at zero.
+
+Avoid introducing paid infrastructure as a mandatory dependency.
+
+External AI API calls may incur usage costs depending on the provider. Clearly document this and avoid automatic expensive requests.
+
+Provide sensible request limits and user controls where possible.
+
+## 9. Required Action
+
+Please revisit the architecture and implementation plan from my original master prompt.
+
+Do not discard the original visual vision or the requested features.
+
+Instead, redesign the technical implementation around these constraints:
+
+- No personal server
+- No mandatory backend
+- Static hosting
+- GitHub-based deployment
+- Custom domain
+- Browser-side functionality
+- Optional direct external AI API integration
+
+Preserve the cinematic 3D experience and the premium visual quality.
+
+First provide an updated architecture and identify which features are fully functional, browser-based, API-dependent, or simulated.
+
+Then continue development in the independent Portfolio V2 folder only.
+
+The original website and GitHub repository must remain untouched until I explicitly approve the final replacement.
