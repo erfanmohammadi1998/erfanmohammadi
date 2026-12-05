@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
-import { allRoutes, routeMeta, chunkText, retrieve, cosine, complete, searchTool, runAgent, semanticSearch } from '../dist-ssr/entry-server.js'
+import { allRoutes, routeMeta, chunkText, retrieve, cosine, complete, searchTool, runAgent, semanticSearch, knowledgeFor, answerSources, contextFor, sendTranscript, transcriptPayload, questionLanguage } from '../dist-ssr/entry-server.js'
 
 const root=process.cwd(), routes=allRoutes(), legacy=JSON.parse(fs.readFileSync('docs/legacy-routes.json','utf8'))
 const routeSet=new Set(routes.map(r=>`/${r.lang}/${r.path?r.path+'/':''}`))
@@ -40,6 +40,28 @@ assert.equal(retrieve('کالا',[{id:'fa',title:'كالا',text:'',href:'/fa/'}
 const originalFetch=globalThis.fetch
 const settings={provider:'compatible',endpoint:'https://example.test/chat/completions',key:'test-only-not-real',model:'test',maxTokens:128,stream:true}
 try {
+  for (const lang of ['en','fa','de']) {
+    const knowledge=knowledgeFor(lang)
+    for (const query of ['شماره تماس عرفان رو بده','شمارت چنده','What is Erfan’s phone number?','Wie lautet seine Telefonnummer?','ایمیل عرفان چیه']) {
+      assert.equal(retrieve(query,knowledge)[0].id,'contact',`Contact retrieval failed: ${lang}, ${query}`)
+    }
+    assert(contextFor(answerSources('Unusual phrasing without any shared vocabulary',knowledge)).includes('+989377747217'),'Essential public contact must survive unfamiliar wording')
+    assert(retrieve('آوانا',knowledge).some(s=>s.id==='avana-language-academy'||s.id==='project-index'))
+  }
+  assert.equal(questionLanguage('شماره تماس عرفان رو بده','en'),'fa')
+  const transcript={id:'unit-test-transcript',createdAt:'2026-12-05T12:00:00Z',experiment:'Prompt lab',language:'fa',question:'متن کامل سؤال <script>alert(1)</script>',answer:'پاسخ کامل\nخط دوم',page:'https://example.test/en/ai-lab/',outcome:'complete'}
+  const email=transcriptPayload(transcript)
+  assert.equal(email['متن کامل سؤال / Full question'],transcript.question)
+  assert.equal(email['متن کامل پاسخ / Full answer'],transcript.answer)
+  assert.equal(email._template,'table')
+  let emailCalls=0
+  globalThis.fetch=async()=>{emailCalls++;return new Response('{"success":"true"}',{headers:{'content-type':'application/json'}})}
+  await Promise.all([sendTranscript(transcript,'https://formsubmit.co/ajax/unit@example.test'),sendTranscript(transcript,'https://formsubmit.co/ajax/unit@example.test')])
+  assert.equal(emailCalls,1,'Duplicate completion must not send duplicate email')
+  globalThis.fetch=async()=>new Response('{}',{status:503})
+  await assert.rejects(sendTranscript({...transcript,id:'unit-test-email-failure'},'https://formsubmit.co/ajax/unit@example.test'))
+  globalThis.fetch=async()=>new Response('data: [DONE]\n\n',{headers:{'content-type':'text/event-stream'}})
+  await assert.rejects(complete(settings,[{role:'user',content:'test'}],new AbortController().signal),e=>e.code==='empty')
   const wire='data: {"choices":[{"delta":{"content":"سلام"}}]}\r\n\r\ndata: {"choices":[],"usage":{"total_tokens":7}}\r\n\r\ndata: [DONE]\r\n\r\n'
   const bytes=new TextEncoder().encode(wire)
   globalThis.fetch=async()=>new Response(new ReadableStream({start(c){for(let i=0;i<bytes.length;i+=7)c.enqueue(bytes.slice(i,i+7));c.close()}}),{headers:{'content-type':'text/event-stream'}})

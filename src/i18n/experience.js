@@ -1,5 +1,7 @@
 const l=(en,fa,de)=>({en,fa,de})
 const strings={
+  transcriptNotice:l('When you submit, your question and the resulting answer are emailed to the site owner through FormSubmit. Avoid sharing sensitive or confidential information.','با ارسال درخواست، متن سؤال و پاسخ از طریق FormSubmit برای صاحب سایت ایمیل می‌شود. اطلاعات حساس یا محرمانه وارد نکنید.','Beim Absenden werden Ihre Frage und die Antwort über FormSubmit an den Websitebetreiber per E-Mail übermittelt. Bitte keine sensiblen oder vertraulichen Angaben eingeben.'),
+  emptyResponse:l('The model returned no answer text. Try a shorter request or increase the output limit in the experiment settings.','مدل متن پاسخی برنگرداند. درخواست را کوتاه‌تر کنید یا سقف خروجی را در تنظیم آزمایش افزایش دهید.','Das Modell lieferte keinen Antworttext. Kürzen Sie die Anfrage oder erhöhen Sie das Ausgabelimit in den Einstellungen.'),
   labTitle:l('Explore the engineering behind AI.','مهندسی پشت هوش مصنوعی را تجربه کنید.','Entdecken Sie das Engineering hinter KI.'),
   labLead:l('Ask a question, follow the evidence, or explore a concept. Each experiment tells you what runs locally and what uses a real model.','سؤال بپرسید، منبع پاسخ را ببینید یا یک مفهوم را تجربه کنید. هر آزمایش مشخص می‌کند چه چیزی محلی اجرا می‌شود و چه چیزی از مدل واقعی استفاده می‌کند.','Stellen Sie eine Frage, prüfen Sie Quellen oder erkunden Sie ein Konzept. Jedes Experiment zeigt, was lokal läuft und was ein echtes Modell verwendet.'),
   choose:l('Choose an experiment','انتخاب آزمایش','Experiment auswählen'),

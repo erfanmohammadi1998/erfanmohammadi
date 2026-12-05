@@ -23,3 +23,6 @@ export { complete, ProviderError } from './features/ai/provider'
 
 export { searchTool, runAgent } from './features/ai/tools'
 export { semanticSearch } from './features/ai/embeddings'
+export { knowledgeFor } from './features/ai/knowledge'
+export { answerSources } from './features/ai/answers'
+export { sendTranscript, transcriptPayload, questionLanguage } from './features/ai/transcript'

@@ -40,3 +40,7 @@ Staging is **noindex by default**. See SEO_PLAN.md before changing `VITE_SITE_UR
 `npm run check`: TypeScript, build, locale/assets/JSON-LD/legacy-route checks, retrieval and controlled provider/embedding/tool tests. `node scripts/browser-check.mjs` tests local Chrome against a static server on 4173; it never sends paid model calls. Chrome location is overrideable through CHROME_PATH. Screenshots are in docs/screenshots/v2-*.png.
 
 The full cinematic master brief remains the design target. Current scenes are an initial working implementation, not a declaration that all artistic polish, accessibility review or performance tuning is finished. See PROJECT_STATUS.md for limits.
+
+## Automatic conversation emails
+
+Production sends each submitted question and resulting answer to the owner with FormSubmit, after displaying the response. No extra button, API key or visitor setup is needed. A localized privacy notice explains this. See docs/TRANSCRIPT_EMAIL.md for the HTML template, activation proof, configuration and delivery limits. Controlled browser checks: `node scripts/check-assistant.mjs` against a release-configured local server on 4173; all external requests are intercepted.

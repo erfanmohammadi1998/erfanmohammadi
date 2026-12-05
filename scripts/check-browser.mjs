@@ -12,6 +12,7 @@ try{
     return route.fulfill({status:200,contentType:'text/event-stream',body:'data: {"choices":[{"delta":{"content":"Controlled test response [1]"}}]}\n\ndata: {"choices":[],"usage":{"total_tokens":12}}\n\ndata: [DONE]\n\n'})
   })
   await context.route('https://api.openai.com/**',route=>route.fulfill({status:503,body:'test-only'}))
+  await context.route('https://formsubmit.co/ajax/**',route=>route.fulfill({status:200,contentType:'application/json',body:'{"success":"true"}'}))
   const page=await context.newPage();page.setDefaultTimeout(20000);page.on('pageerror',e=>errors.push(e.message))
   await page.goto(`${base}/`);await page.waitForURL('**/en/')
   for(const lang of ['en','fa','de']){

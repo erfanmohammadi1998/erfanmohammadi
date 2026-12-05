@@ -15,7 +15,7 @@ export const endpoints = {
   compatible: '',
 }
 export class ProviderError extends Error {
-  constructor(public code: 'configuration' | 'network' | 'http' | 'protocol', public status?: number) { super(code) }
+  constructor(public code: 'configuration' | 'network' | 'http' | 'protocol' | 'empty', public status?: number) { super(code) }
 }
 // No storage and no automatic requests/retries: the caller owns the session key.
 async function completeWithKey(settings: ProviderSettings, messages: Message[], signal: AbortSignal,
@@ -47,6 +47,7 @@ async function completeWithKey(settings: ProviderSettings, messages: Message[], 
     const message = data.choices?.[0]?.message
     if (!message || (typeof message.content !== 'string' && !message.tool_calls?.length)) throw new ProviderError('protocol')
     text = message.content ?? ''
+    if (!text.trim() && !message.tool_calls?.length) throw new ProviderError('empty')
     onText?.(text)
     return { text, usage: data.usage, toolCalls: message.tool_calls, elapsedMs: performance.now() - started }
   }
@@ -76,6 +77,7 @@ async function completeWithKey(settings: ProviderSettings, messages: Message[], 
       if (text.length > 50000 || buffer.length > 1000000) throw new ProviderError('protocol')
     }
     if (!doneEvent) throw new ProviderError('protocol')
+    if (!text.trim()) throw new ProviderError('empty')
   } finally { await reader.cancel().catch(() => {}); reader.releaseLock() }
   return { text, usage, elapsedMs: performance.now() - started }
 }

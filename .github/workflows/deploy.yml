@@ -39,6 +39,7 @@ jobs:
           OWNER_AI_PROVIDER: groq
           OWNER_AI_MODEL: openai/gpt-oss-20b
           OWNER_AI_REASONING_EFFORT: low
+          VITE_TRANSCRIPT_ENDPOINT: https://formsubmit.co/ajax/erfan.m.alvan@gmail.com
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GROQ_FALLBACK_API_KEY: ${{ secrets.GROQ_FALLBACK_API_KEY }}
           GROQ_FALLBACK_API_KEY_2: ${{ secrets.GROQ_FALLBACK_API_KEY_2 }}
