@@ -1,11 +1,18 @@
 /* Progressive motion: content remains visible before JS and without WebGL. */
-.page { animation:page-settle .42s var(--ease) both; animation-delay:0s }
+.page { animation:none }
+.page.page-navigation { animation:page-settle .35s var(--ease) both; animation-delay:0s }
 @keyframes page-settle { from { transform:translateY(7px) } to { transform:none } }
 .space-copy>*,.space-copy h1>span,.space-copy h1>em { animation-name:hero-position; animation-duration:.75s }
 @keyframes hero-position { from { transform:translateY(15px) } to { transform:none } }
 /* Paint the main message immediately; motion belongs to the surrounding scene. */
 .space-copy h1,.space-copy h1>span,.space-copy h1>em,.space-copy .space-intro { animation:none }
 .space-hero:before { animation:none }
+/* Soft atmosphere without a full-screen SVG noise filter or animated blur. */
+.backdrop-blob { filter:none; animation:none; will-change:auto; border-radius:0; background:radial-gradient(closest-side,var(--atmosphere),transparent) }
+.backdrop-blob.b1 { --atmosphere:rgba(78,182,147,.2); background:radial-gradient(closest-side,var(--atmosphere),transparent) }
+.backdrop-blob.b2 { --atmosphere:rgba(183,218,112,.14); background:radial-gradient(closest-side,var(--atmosphere),transparent) }
+.backdrop-blob.b3 { --atmosphere:rgba(63,161,146,.16); background:radial-gradient(closest-side,var(--atmosphere),transparent) }
+.backdrop-grain { inset:0; animation:none; background-image:radial-gradient(rgba(255,255,255,.15) .5px,transparent .5px); background-size:4px 4px }
 .space-hero { overflow:clip }
 .space-hero-grid { gap:clamp(35px,5vw,85px); padding-top:12px }
 .space-visual { position:relative; isolation:isolate }

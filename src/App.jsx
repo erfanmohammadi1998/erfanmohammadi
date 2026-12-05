@@ -1,5 +1,5 @@
 import { contentPages } from './data/content-pages'
-import { Suspense, useEffect } from 'react'
+import { Suspense, useEffect, useRef } from 'react'
 import { Routes, Route, Navigate, Outlet, useParams, useLocation } from 'react-router-dom'
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext'
 import { supportedLangs, defaultLang } from './i18n/translations'
@@ -83,10 +83,11 @@ function SyncDocument({ notFound=false }) {
 
 function PageTransition({ invalidPage }) {
   const { pathname } = useLocation()
+  const initialPath=useRef(pathname)
   return (
     <>
       <div key={`curtain-${pathname}`} className="curtain" aria-hidden="true" />
-      <main id="main" key={pathname} className="page">
+      <main id="main" key={pathname} className={`page${pathname!==initialPath.current?' page-navigation':''}`}>
         <Suspense fallback={<div className="route-loading" role="status" aria-label="Loading"><i/><i/><i/></div>}>{invalidPage || <Outlet />}</Suspense>
       </main>
       <Footer />

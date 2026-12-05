@@ -18,6 +18,18 @@ for(const {lang,path:p} of routes){
   if(routeMeta(lang,p).noindex) assert(html.includes('noindex'), `Unsafe staging index: ${file}`)
 }
 const fa=fs.readFileSync('dist/fa/index.html','utf8')
+const responsive=JSON.parse(fs.readFileSync('src/data/responsive-images.json','utf8'))
+for(const image of Object.values(responsive)) {
+  let previous=0
+  for(const variant of image.variants) {
+    assert(variant.width>previous&&variant.width<=image.width,'Invalid responsive image widths')
+    assert(fs.existsSync(path.join('dist',variant.src)),`Missing responsive image: ${variant.src}`)
+    previous=variant.width
+  }
+}
+const english=fs.readFileSync('dist/en/index.html','utf8')
+assert(english.toLowerCase().includes('srcset='),'Responsive image candidates missing from prerendered HTML')
+assert(!/<img[^>]*src="\/erfan-mohammadi\.jpg"/.test(english),'Small portrait must not request the full 800px image')
 const entry=fs.readFileSync('dist/en/index.html','utf8').match(/<script type="module"[^>]*src="([^"]+)"/)?.[1]
 assert(entry&&fs.statSync(path.join('dist',entry)).size<450000,'Initial JS entry exceeded the performance budget')
 assert(fs.readFileSync('dist/index.html','utf8').includes('url=/en/'),'Root entry must open English')

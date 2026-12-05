@@ -17,18 +17,19 @@ export default function LanguageSwitcher() {
   }
 
   return (
-    <div className="lang" role="group" aria-label="language" style={{ '--i': index }}>
+    <div className="lang" role="group" aria-label={{en:'Language',fa:'زبان',de:'Sprache'}[lang]} style={{ '--i': index }}>
       <span className="lang-pill" aria-hidden="true" />
       {supportedLangs.map((l) => (
         <button
           key={l}
           type="button"
           lang={l}
+          aria-label={{fa:'فارسی',en:'English',de:'Deutsch'}[l]}
           className={l === lang ? 'is-active' : ''}
           onClick={() => switchTo(l)}
           aria-pressed={l === lang}
         >
-          {labels[l]}
+          {l==='fa' && lang!=='fa' ? 'FA' : labels[l]}
         </button>
       ))}
     </div>

@@ -11,8 +11,9 @@ export function useHomeMotion() {
         entry.target.classList.add('is-revealed');observer.unobserve(entry.target)
       }
     },{threshold:.12,rootMargin:'0px 0px -30px 0px'})
-    for (const el of elements) {
-      if(el.getBoundingClientRect().top>innerHeight)el.classList.add('reveal-ready')
+    const positions=Array.from(elements).map(el=>[el,el.getBoundingClientRect().top>innerHeight])
+    for (const [el,belowViewport] of positions) {
+      if(belowViewport)el.classList.add('reveal-ready')
       else el.classList.add('is-revealed')
       observer.observe(el)
     }

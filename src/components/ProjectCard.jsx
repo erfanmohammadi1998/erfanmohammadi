@@ -3,10 +3,11 @@ import { useLanguage } from '../i18n/LanguageContext'
 import { projectCopy } from '../data/project-summaries'
 import Icon from './Icon'
 import { useV2 } from '../i18n/useV2'
+import { responsiveImage } from './responsiveImage'
 
 // The portfolio card, laid out like houshiva.ir/portfolio:
 // cover, category, title, one-line summary, "view details" link.
-export default function ProjectCard({ project, index = 0 }) {
+export default function ProjectCard({ project, index = 0, imageSizes = '(max-width:680px) calc(100vw - 32px), (max-width:960px) calc((100vw - 80px) / 2), (max-width:1320px) calc((100vw - 128px) / 3), 400px' }) {
   const { lang, t, to, num } = useLanguage()
   const C = useV2()
   const c = projectCopy(project, lang)
@@ -16,7 +17,7 @@ export default function ProjectCard({ project, index = 0 }) {
   return (
     <article className="pcard" data-spot style={{ '--i': index }}>
       <Link to={href} className="pcard-cover" tabIndex={-1} aria-hidden="true" data-cursor={t('projects.cursor')}>
-        <img src={project.cover} alt={project.illustration ? `${C.diagram}: ${c.title}` : c.title} loading="lazy" decoding="async" width="1440" height="900" />
+        <img {...responsiveImage(project.cover,imageSizes)} alt={project.illustration ? `${C.diagram}: ${c.title}` : c.title} loading="lazy" decoding="async" width="1440" height="900" />
         <span className="pcard-shine" />
         {imageCount > 1 && (
           <span className="pcard-count">

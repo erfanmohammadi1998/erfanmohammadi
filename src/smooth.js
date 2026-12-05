@@ -10,6 +10,8 @@ export function startSmoothScroll() {
   if (reduce || !fine) return null
 
   pending = true
+  const activate = () => {
+  window.removeEventListener('wheel',activate)
   import('lenis').then(({default:Lenis}) => {
     pending = false
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -36,6 +38,8 @@ export function startSmoothScroll() {
     document.addEventListener('visibilitychange',visibility)
     frame = requestAnimationFrame(raf)
   }).catch(() => { pending = false })
+  }
+  window.addEventListener('wheel',activate,{passive:true})
   return lenis
 }
 

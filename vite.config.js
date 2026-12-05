@@ -21,5 +21,13 @@ export default defineConfig(({ mode, command }) => {
     embeddingModel: env.OWNER_EMBEDDING_MODEL || '',
     embeddingKey: enabled ? env.OWNER_EMBEDDING_API_KEY || '' : '',
   }
-  return { plugins: [react()], build:{ manifest:true }, define: { __OWNER_AI_CONFIG__: JSON.stringify(config) } }
+  return {
+    plugins:[react()], build:{manifest:true},
+    // Preloaded self-hosted faces remain available without a late layout swap.
+    css:{postcss:{plugins:[{
+      postcssPlugin:'stable-font-display',
+      Declaration(declaration) { if(declaration.prop==='font-display'&&declaration.value!=='optional')declaration.value='optional' },
+    }]}},
+    define:{__OWNER_AI_CONFIG__:JSON.stringify(config)},
+  }
 })
