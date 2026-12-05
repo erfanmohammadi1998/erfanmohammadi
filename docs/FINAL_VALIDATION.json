@@ -11,12 +11,14 @@
   "original_source_hashes": "unchanged",
   "original_status": "?? test.py\n",
   "new_git_remote": "https://github.com/erfanmohammadi1998/erfanmohammadi.git",
-  "deployment": "Success: GitHub Pages run 47513172278",
+  "deployment": "Success: GitHub Pages run 47516413759",
   "indexing": "Local staging default noindex; deployment explicitly enables indexing",
-  "deployed_commit": "3fef6bb1d8100addff92be3fdb55e21e17835b6e",
-  "deployment_url": "https://github.com/erfanmohammadi1998/erfanmohammadi/actions/runs/47513172278",
+  "deployed_commit": "23135afd82e3cc3254f6f7460fc670a06ef14dc8",
+  "deployment_url": "https://github.com/erfanmohammadi1998/erfanmohammadi/actions/runs/47516413759",
   "live_url": "https://erfanmohammadi.ir/",
   "live_checks": "Passed: HTTPS, English root, three locales, case studies, AI deep links, canonical/indexing, sitemap 102 entries, images/PDF, real 404",
   "public_credentials": "Owner explicitly opted in: four Groq keys injected from Actions secrets into public browser bundle; never committed as plaintext",
-  "live_ai": "Prompt Lab button enabled; one real public browser chat returned HTTP 200 and output; see LIVE_AI_VERIFICATION.json"
+  "live_ai": "Four actual production cases passed: Persian contact on English UI, Persian Prompt contact, general programming, unknown salary; automatic fallback recovered one HTTP 429",
+  "transcripts": "Four distinct production emails received and inspected as HTML tables with full question/answer/time fields; three Inbox, one Spam",
+  "assistant_tests": "Static knowledge/contact/cross-language/context/empty-output tests and controlled browser email pending/failure/deduplication checks passed"
 }

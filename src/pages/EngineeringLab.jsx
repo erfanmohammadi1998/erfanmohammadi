@@ -67,7 +67,7 @@ export default function EngineeringLab() {
       if (!transcriptEnabled) return
       // Separate task: response rendering never waits for the email service.
       setTimeout(() => { void sendTranscript({ ...transcript, answer, outcome }).catch(() => {
-        console.warn('Conversation email was not accepted; the assistant response is unaffected.')
+        console.warn('Conversation email delivery could not be confirmed; the assistant response is unaffected.')
       }) }, 0)
     }
     const start = performance.now()

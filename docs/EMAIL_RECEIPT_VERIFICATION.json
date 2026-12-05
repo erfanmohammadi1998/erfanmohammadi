@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-05",
+  "recipient": "erfan.m.alvan@gmail.com",
+  "received": 4,
+  "distinctConversations": 4,
+  "method": "Connected Gmail read of the four actual production submissions",
+  "receipts": [
+    {
+      "html": true,
+      "table": true,
+      "questionField": true,
+      "answerField": true,
+      "dateField": true,
+      "conversationId": "c06c9a56-af6e-4be4-a4f0-afaa5a15539b",
+      "folder": "spam"
+    },
+    {
+      "html": true,
+      "table": true,
+      "questionField": true,
+      "answerField": true,
+      "dateField": true,
+      "conversationId": "dcd4f1bd-201f-40d0-873e-75982d111240",
+      "folder": "inbox"
+    },
+    {
+      "html": true,
+      "table": true,
+      "questionField": true,
+      "answerField": true,
+      "dateField": true,
+      "conversationId": "19ff8353-7a1c-469f-aa71-4e8107eeacab",
+      "folder": "inbox"
+    },
+    {
+      "html": true,
+      "table": true,
+      "questionField": true,
+      "answerField": true,
+      "dateField": true,
+      "conversationId": "f6480bf6-09ee-4714-88f9-7ad2bec081a7",
+      "folder": "inbox"
+    }
+  ]
+}

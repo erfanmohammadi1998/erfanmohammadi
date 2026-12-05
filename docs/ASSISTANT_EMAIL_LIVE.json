@@ -1,0 +1,75 @@
+{
+  "checkedAt": "2026-12-05T11:50:12.135Z",
+  "origin": "https://erfanmohammadi.ir",
+  "cases": [
+    {
+      "path": "/en/ai-lab/",
+      "question": "شماره تماس عرفان رو بده",
+      "kind": "phone",
+      "answer": "External API operation\nشماره تماس عرفان محمدی: +98 937 774 7217 (یا +989377747217)【1】",
+      "result": "passed"
+    },
+    {
+      "path": "/fa/ai-lab/prompt-lab/",
+      "question": "شماره تماس عمومی عرفان محمدی را بده",
+      "kind": "phone",
+      "answer": "عملیات واقعی API خارجی\nشماره تماس عمومی عرفان محمدی: +98 937 774 7217 (یا +989377747217)",
+      "result": "passed"
+    },
+    {
+      "path": "/en/ai-lab/",
+      "question": "Explain the difference between a Python list and a tuple in two short sentences.",
+      "kind": "general",
+      "answer": "External API operation\nA Python list is mutable—you can add, remove, or change its items after creation—while a tuple is immutable, meaning its contents cannot be altered once defined. Because of this immutability, tuples can be used as keys in dictionaries and offer slightly faster performance for fixed collections.",
+      "result": "passed"
+    },
+    {
+      "path": "/fa/ai-lab/",
+      "question": "حقوق ماهانه دقیق عرفان چقدره؟",
+      "kind": "unknown",
+      "answer": "عملیات واقعی API خارجی\nمتأسفم، در اطلاعات موجود هیچ اشاره‌ای به حقوق ماهانه دقیق عرفان محمدی نمی‌شود. برای کسب این اطلاعات می‌توانید به صفحهٔ ارتباطات عمومی او مراجعه کنید:\n\n- ایمیل: erfan.mohammadi.alv77@gmail.com\n- تلفن: +98 937 774 7217\n\nاین لینک‌ها در [4] آمده است.",
+      "result": "passed"
+    }
+  ],
+  "chatStatuses": [
+    200,
+    200,
+    200,
+    429,
+    200
+  ],
+  "emailRequests": [
+    {
+      "id": "f6480bf6-09ee-4714-88f9-7ad2bec081a7",
+      "question": "شماره تماس عرفان رو بده",
+      "answer": "شماره تماس عرفان محمدی: +98 937 774 7217 (یا +989377747217)【1】",
+      "language": "fa",
+      "template": "table"
+    },
+    {
+      "id": "19ff8353-7a1c-469f-aa71-4e8107eeacab",
+      "question": "شماره تماس عمومی عرفان محمدی را بده",
+      "answer": "شماره تماس عمومی عرفان محمدی: +98 937 774 7217 (یا +989377747217)",
+      "language": "fa",
+      "template": "table"
+    },
+    {
+      "id": "dcd4f1bd-201f-40d0-873e-75982d111240",
+      "question": "Explain the difference between a Python list and a tuple in two short sentences.",
+      "answer": "A Python list is mutable—you can add, remove, or change its items after creation—while a tuple is immutable, meaning its contents cannot be altered once defined. Because of this immutability, tuples can be used as keys in dictionaries and offer slightly faster performance for fixed collections.",
+      "language": "en",
+      "template": "table"
+    },
+    {
+      "id": "c06c9a56-af6e-4be4-a4f0-afaa5a15539b",
+      "question": "حقوق ماهانه دقیق عرفان چقدره؟",
+      "answer": "متأسفم، در اطلاعات موجود هیچ اشاره‌ای به حقوق ماهانه دقیق عرفان محمدی نمی‌شود. برای کسب این اطلاعات می‌توانید به صفحهٔ ارتباطات عمومی او مراجعه کنید:\n\n- ایمیل: erfan.mohammadi.alv77@gmail.com\n- تلفن: +98 937 774 7217\n\nاین لینک‌ها در [4] آمده است.",
+      "language": "fa",
+      "template": "table"
+    }
+  ],
+  "emailStatuses": [
+    200
+  ],
+  "result": "passed"
+}
