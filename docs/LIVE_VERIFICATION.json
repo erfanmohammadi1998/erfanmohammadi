@@ -1,0 +1,96 @@
+{
+  "checkedAt": "2026-12-05T11:05:08.329Z",
+  "origin": "https://erfanmohammadi.ir",
+  "pages": [
+    {
+      "path": "en/",
+      "status": 200,
+      "title": "Erfan Mohammadi | AI Engineer | Backend & Software Developer",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1"
+    },
+    {
+      "path": "fa/",
+      "status": 200,
+      "title": "عرفان محمدی | مهندس هوش مصنوعی | توسعه‌دهنده بک‌اند و نرم‌افزار",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1"
+    },
+    {
+      "path": "de/",
+      "status": 200,
+      "title": "Erfan Mohammadi | KI-Engineer | Backend- & Softwareentwickler",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1"
+    },
+    {
+      "path": "en/projects/",
+      "status": 200,
+      "title": "Portfolio | Enterprise Software, Dashboards & Web Apps · Erfan Mohammadi",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1"
+    },
+    {
+      "path": "fa/projects/dezast/",
+      "status": 200,
+      "title": "دزاست؛ کشف کسب‌وکارهای دزفول | عرفان محمدی",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1"
+    },
+    {
+      "path": "en/projects/avana-language-academy/",
+      "status": 200,
+      "title": "Avana: cloud management for training centers | Erfan Mohammadi",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1"
+    },
+    {
+      "path": "en/ai-lab/rag-playground/",
+      "status": 200,
+      "title": "RAG playground: from document to grounded answer | Erfan Mohammadi",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1"
+    },
+    {
+      "path": "fa/ai-lab/vector-space/",
+      "status": 200,
+      "title": "فضای برداری و شباهت کسینوسی | عرفان محمدی",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1"
+    },
+    {
+      "path": "de/ai-lab/prompt-lab/",
+      "status": 200,
+      "title": "Prompt-Labor: Anweisungen, Kontext und Ausgabe | Erfan Mohammadi",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1"
+    },
+    {
+      "path": "en/skills/",
+      "status": 200,
+      "title": "Skills | Erfan Mohammadi | AI Engineer | Backend & Software Developer",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1"
+    },
+    {
+      "path": "fa/contact/",
+      "status": 200,
+      "title": "تماس | عرفان محمدی | مهندس هوش مصنوعی | توسعه‌دهنده بک‌اند و نرم‌افزار",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1"
+    }
+  ],
+  "assets": [
+    {
+      "path": "sitemap.xml",
+      "status": 200
+    },
+    {
+      "path": "robots.txt",
+      "status": 200
+    },
+    {
+      "path": "portfolio/avana-current/avana-2.webp",
+      "status": 200
+    },
+    {
+      "path": "portfolio/dezast-concept.webp",
+      "status": 200
+    },
+    {
+      "path": "cv/Erfan_Mohammadi_CV_EN.pdf",
+      "status": 200
+    }
+  ],
+  "errors": [],
+  "result": "passed"
+}
