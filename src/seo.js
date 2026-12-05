@@ -8,7 +8,8 @@ import { contentPages } from './data/content-pages'
 // navigating client-side.
 
 import { supportedLangs, translations } from './i18n/translations'
-import { projects, getProject, projectCopy } from './data/projects'
+import { projects, getProject } from './data/project-catalog'
+import { projectCopy } from './data/project-summaries'
 import { profile } from './data/profile'
 import { education } from './data/resume'
 

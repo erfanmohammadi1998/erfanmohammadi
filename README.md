@@ -44,3 +44,7 @@ The full cinematic master brief remains the design target. Current scenes are an
 ## Automatic conversation emails
 
 Production sends each submitted question and resulting answer to the owner with FormSubmit, after displaying the response. No extra button, API key or visitor setup is needed. A localized privacy notice explains this. See docs/TRANSCRIPT_EMAIL.md for the HTML template, activation proof, configuration and delivery limits. Controlled browser checks: `node scripts/check-assistant.mjs` against a release-configured local server on 4173; all external requests are intercepted.
+
+## Performance and visual delivery
+
+The build generates lightweight project summaries before separate browser/SSR builds. Full case studies and AI code load on their routes; they remain complete in SEO HTML. WebGL starts when visible/idle, with native mobile scrolling and adaptive GPU work. `node scripts/check-performance.mjs` verifies lazy scene behavior and mobile byte budget on local 4173. `node scripts/seo-audit.mjs` audits all 102 production URLs; it does not claim Google account access. See docs/PERFORMANCE_COMPARISON.json for measured local bytes and limitations.

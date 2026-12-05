@@ -40,3 +40,7 @@ Keep existing language/project paths. Generate actual HTML per route; do not rel
 English is now the root entry and hreflang x-default. All old language/project routes remain. The hero includes a large animated concept scene and a functional local system builder (create, move, resize, edit, undo and JSON export). Site colors are mint and lime. Four Groq owner slots have bounded key fallback; see docs/OWNER_AI.md. Current CV evidence enriches content and confirms pgvector. Current Avana product images/details were refreshed from Houshiva; original project slug and old image URLs are retained.
 
 Public AI activation was explicitly requested after the first release. deploy.yml now sets ALLOW_PUBLIC_AI_KEY=true and supplies four Groq keys through repository Actions secrets. This changes browser output visibility, not plaintext Git storage. No embedding service was inferred from chat credentials.
+
+## Browser/SSR delivery
+
+App receives an eager page registry at build time and a lazy registry in the browser. The browser preloads its initial page before replacing SSR content. The build first bundles the full project source into an ignored build-time catalog and generates public summaries; full case studies remain in detail/AI chunks while their HTML is always prerendered. Route imports and language-appropriate fonts are preloaded from the Vite manifest. WebGL and desktop smooth scrolling load conditionally; mobile and reduced-motion visitors keep native scrolling. No server runtime is added.

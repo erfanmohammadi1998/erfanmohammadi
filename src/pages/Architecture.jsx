@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { projects, projectCopy } from '../data/projects'
+import { projects } from '../data/project-catalog'
+import { projectCopy } from '../data/project-summaries'
 import { useLanguage } from '../i18n/LanguageContext'
 import { useV2 } from '../i18n/useV2'
 import Universe from '../scenes/Universe'

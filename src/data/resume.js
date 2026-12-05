@@ -1,5 +1,5 @@
 import { resumeAdditions } from './resume-evidence'
-import { projects } from './projects'
+import { projects } from './project-catalog'
 
 // CV content, kept in step with the final PDFs (EN / DE / FA, Oct 2026).
 // Used by the About, Skills and Resume pages and the home page timeline.

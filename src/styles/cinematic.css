@@ -1,0 +1,81 @@
+/* Progressive motion: content remains visible before JS and without WebGL. */
+.page { animation:page-settle .42s var(--ease) both; animation-delay:0s }
+@keyframes page-settle { from { transform:translateY(7px) } to { transform:none } }
+.space-copy>*,.space-copy h1>span,.space-copy h1>em { animation-name:hero-position; animation-duration:.75s }
+@keyframes hero-position { from { transform:translateY(15px) } to { transform:none } }
+.space-hero:before { animation:none }
+.space-hero { overflow:clip }
+.space-hero-grid { gap:clamp(35px,5vw,85px); padding-top:12px }
+.space-visual { position:relative; isolation:isolate }
+.space-visual:before { content:''; position:absolute; inset:12% -12% 18%; border-radius:50%; background:radial-gradient(ellipse,rgba(68,164,132,.12),transparent 65%); pointer-events:none; z-index:-1 }
+.system-concept { padding:0!important }
+.scene-controls { gap:9px; align-items:center; padding:0 0 16px; border-bottom-color:var(--line-2) }
+.scene-controls button { border:1px solid transparent; padding:10px 13px; transition:background .2s,border-color .2s }
+.scene-controls button[aria-pressed=true] { border-color:var(--line-2); color:var(--text); background:var(--surface) }
+.scene-controls button:hover { color:var(--text); border-color:var(--line-2) }
+.system-canvas { height:470px; margin-block:12px 0; border-radius:24px; background:radial-gradient(ellipse at 50% 50%,rgba(55,141,111,.15),transparent 66%) }
+.system-canvas:after { inset:27% 28%; background:radial-gradient(circle,rgba(172,221,111,.08),transparent 70%); z-index:-1 }
+.scene-reticle { position:absolute; inset:28px 14px; pointer-events:none; opacity:.5 }
+.scene-reticle i { position:absolute; width:24px; height:24px; border-color:var(--line-2); border-style:solid; border-width:0 }
+.scene-reticle i:nth-child(1) { top:0; left:0; border-top-width:1px; border-left-width:1px; border-top-left-radius:9px }
+.scene-reticle i:nth-child(2) { top:0; right:0; border-top-width:1px; border-right-width:1px; border-top-right-radius:9px }
+.scene-reticle i:nth-child(3) { bottom:0; left:0; border-bottom-width:1px; border-left-width:1px; border-bottom-left-radius:9px }
+.scene-reticle i:nth-child(4) { bottom:0; right:0; border-bottom-width:1px; border-right-width:1px; border-bottom-right-radius:9px }
+.floating-module { padding:12px; max-width:177px; gap:11px; border-color:var(--line-2); background:color-mix(in srgb,var(--bg) 94%,transparent); box-shadow:0 12px 32px -22px rgba(0,0,0,.7); transition:border-color .25s,background .25s,box-shadow .25s }
+.floating-module>span:last-child { display:grid; gap:5px; text-align:start }
+.floating-module small { font-size:.54rem; color:var(--dim); font-variant-numeric:tabular-nums; letter-spacing:.12em }
+.floating-module strong { line-height:1.55; font-size:.75rem }
+.module-icon { display:grid; place-items:center; width:32px; height:36px; border-radius:9px; color:var(--tone); background:color-mix(in srgb,var(--tone) 8%,transparent) }
+.floating-module[aria-pressed=true] { border-color:var(--tone); background:color-mix(in srgb,var(--tone) 8%,var(--bg)); box-shadow:0 12px 40px -24px var(--tone) }
+.module-0 { top:13%; inset-inline-start:1% }
+.module-1 { top:24%; inset-inline-end:0 }
+.module-2 { bottom:24%; inset-inline-start:0 }
+.module-3 { bottom:12%; inset-inline-end:1% }
+.motion-toggle { bottom:1px; inset-inline-end:14px; color:var(--muted); font-size:.67rem }
+.system-stages { padding-top:9px; gap:7px }
+.system-stages button { transition:color .25s,border-color .25s,background .25s }
+.system-inspector { display:flex; flex-direction:column; align-items:flex-start; min-height:160px; padding:22px 10px 0; margin-top:20px; border-top:1px solid var(--line-2) }
+.system-inspector strong { display:flex; align-items:center; gap:9px }
+.system-inspector strong:before { content:''; width:5px; height:5px; border-radius:50%; background:var(--tone); box-shadow:0 0 14px var(--tone) }
+.system-inspector p { margin-block:13px 15px; font-size:.85rem; max-width:470px }
+.system-inspector a { display:inline-flex; gap:14px; align-items:center; padding-bottom:6px; font-size:.78rem }
+.system-inspector a>span { transition:transform .2s }
+.system-inspector a:hover>span { transform:translate(2px,-2px) }
+.inspector-copy { animation:inspector-enter .28s var(--ease) both }
+@keyframes inspector-enter { from { opacity:.7; transform:translateY(5px) } to { opacity:1; transform:none } }
+.universe-fallback { filter:drop-shadow(0 0 28px rgba(79,192,153,.08)) }
+.universe-fallback span:after { content:''; position:absolute; inset:20%; border:1px solid rgba(167,217,158,.18); border-radius:50% }
+.space-statement { position:relative }
+.space-statement:before { content:''; display:block; width:1px; height:64px; margin:0 auto 34px; background:linear-gradient(transparent,var(--tone-data)); opacity:.5 }
+[data-cinematic].reveal-ready { opacity:0; transform:translateY(24px) }
+[data-cinematic].is-revealed { opacity:1; transform:none; transition:opacity .7s var(--ease),transform .8s var(--ease) }
+.disciplines article:nth-child(2) { transition-delay:.09s }
+.disciplines article:nth-child(3) { transition-delay:.18s }
+.disciplines article { position:relative; overflow:hidden; transition:border-color .3s,transform .3s }
+.disciplines article:before { content:''; position:absolute; inset:0; pointer-events:none; opacity:0; background:radial-gradient(ellipse at 15% 0,color-mix(in srgb,var(--tone) 9%,transparent),transparent 60%); transition:opacity .3s }
+.disciplines article:hover:before { opacity:1 }
+.pcard-cover img { transition:transform .7s var(--ease),filter .7s var(--ease) }
+.pcard:hover .pcard-cover img { transform:scale(1.035); filter:saturate(1.06) }
+.route-loading { min-height:65vh; display:flex; justify-content:center; align-items:center; gap:8px; padding-top:120px }
+.route-loading i { width:7px; height:7px; background:var(--tone-data); border-radius:50%; animation:route-pulse .9s ease-in-out infinite alternate }
+.route-loading i:nth-child(2) { animation-delay:.15s }.route-loading i:nth-child(3) { animation-delay:.3s }
+@keyframes route-pulse { to { opacity:.25; transform:translateY(-5px) } }
+html[lang=fa] .floating-module { word-spacing:normal }
+html[lang=fa] .floating-module strong { font-size:.77rem; line-height:1.85 }
+html[lang=fa] .system-inspector p { font-size:.85rem; line-height:2 }
+@media(min-width:1200px) { .space-hero-grid { min-height:760px }.space-copy h1 { font-size:clamp(3rem,3.8vw,4rem) } }
+@media(max-width:1100px) { .system-canvas { height:420px }.floating-module { max-width:153px; gap:8px; padding:10px }.floating-module strong { font-size:.68rem }.module-icon { width:26px;height:30px } }
+@media(max-width:900px) { .space-hero-grid { padding-top:0; gap:20px }.space-visual { max-width:700px }.system-canvas { height:440px }.system-inspector { min-height:140px }.space-copy { padding-bottom:0 } }
+@media(max-width:540px) {
+  .space-hero-grid { gap:26px }.space-visual { padding-top:0 }.scene-controls { gap:5px; padding-bottom:13px }.scene-controls button { padding:9px 10px; font-size:.67rem }
+  .system-canvas { height:350px; margin-top:8px }.floating-module { max-width:140px; padding:10px; gap:7px; border-radius:10px }.floating-module strong { font-size:.65rem }
+  .module-icon { width:24px; height:28px }.floating-module small { font-size:.5rem }.module-0 { top:13% }.module-1 { top:27% }.module-2 { bottom:25% }.module-3 { bottom:13% }
+  .scene-reticle { inset:20px 5px }.system-stages { gap:6px }.system-stages button { padding:8px 10px;font-size:.66rem }.system-inspector { padding-inline:0; min-height:150px }
+  html[lang=fa] .floating-module strong { font-size:.64rem }.space-statement:before { height:42px }
+}
+@media(prefers-reduced-motion:reduce) {
+  .page,.space-copy>*,.space-copy h1>span,.space-copy h1>em,.inspector-copy,.route-loading i { animation:none!important }
+  [data-cinematic].reveal-ready { opacity:1;transform:none }
+  [data-cinematic].is-revealed,.pcard-cover img,.floating-module,.system-inspector a>span { transition:none!important }
+  .pcard:hover .pcard-cover img { transform:none;filter:none }
+}

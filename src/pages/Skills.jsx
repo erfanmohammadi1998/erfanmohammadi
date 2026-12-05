@@ -1,7 +1,7 @@
 import { useV2 } from '../i18n/useV2'
 import { useLanguage } from '../i18n/LanguageContext'
 import { skillGroups } from '../data/resume'
-import { projects } from '../data/projects'
+import { projects } from '../data/project-catalog'
 import PageHeader from '../components/PageHeader'
 import Reveal, { useInView } from '../components/Reveal'
 import SplitWords from '../components/SplitWords'

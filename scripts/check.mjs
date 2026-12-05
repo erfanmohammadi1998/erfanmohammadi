@@ -18,6 +18,8 @@ for(const {lang,path:p} of routes){
   if(routeMeta(lang,p).noindex) assert(html.includes('noindex'), `Unsafe staging index: ${file}`)
 }
 const fa=fs.readFileSync('dist/fa/index.html','utf8')
+const entry=fs.readFileSync('dist/en/index.html','utf8').match(/<script type="module"[^>]*src="([^"]+)"/)?.[1]
+assert(entry&&fs.statSync(path.join('dist',entry)).size<450000,'Initial JS entry exceeded the performance budget')
 assert(fs.readFileSync('dist/index.html','utf8').includes('url=/en/'),'Root entry must open English')
 assert(fs.readFileSync('dist/en/projects/avana-language-academy/index.html','utf8').includes('14-day'))
 assert(fs.readFileSync('dist/en/projects/ai-assistant/index.html','utf8').includes('pgvector'))

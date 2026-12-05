@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-05",
+  "measurement": "Cold Chrome mobile viewport, decoded JavaScript resource bytes; local static server, not field Core Web Vitals",
+  "before": {
+    "lcpMs": 1420,
+    "scripts": [
+      {
+        "name": "index-BodgiSLk.js",
+        "bytes": 566121
+      },
+      {
+        "name": "three.module-BV8H0sTP.js",
+        "bytes": 540696
+      }
+    ],
+    "canvas": 1,
+    "overflow": false,
+    "scriptBytes": 1106817
+  },
+  "after": {
+    "lcpMs": 1092,
+    "lcpElements": [
+      {
+        "time": 1092,
+        "tag": "P",
+        "cls": "space-intro"
+      }
+    ],
+    "scripts": [
+      {
+        "name": "index-DjMRX4Na.js",
+        "bytes": 378166
+      }
+    ],
+    "canvas": 0,
+    "overflow": false,
+    "scriptBytes": 378166
+  },
+  "initial_js_reduction_percent": 65.8,
+  "limits": [
+    "One local timing sample is not a field LCP benchmark; timings vary under concurrent rendering.",
+    "Three.js remains a roughly 540 KB uncompressed lazy chunk; mobile loads it only after scrolling the scene into view.",
+    "Main bundle remains roughly 378 KB uncompressed / 130 KB gzip.",
+    "Search Console is not connected; no sitemap submission, index coverage or ranking gain is claimed."
+  ]
+}

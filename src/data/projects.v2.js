@@ -54,4 +54,3 @@ export const newProjects = [
     "illustration": true
   }
 ]
-export { newProjectCopy } from './projects.v2-copy'

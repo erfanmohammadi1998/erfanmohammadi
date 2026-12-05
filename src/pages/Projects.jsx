@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useLanguage } from '../i18n/LanguageContext'
-import { projects, categories } from '../data/projects'
+import { projects, categories } from '../data/project-catalog'
 import PageHeader from '../components/PageHeader'
 import ProjectCard from '../components/ProjectCard'
 import CtaBlock from '../components/CtaBlock'

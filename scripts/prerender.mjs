@@ -14,6 +14,26 @@ const ssr = await import(pathToFileURL(path.join(root, 'dist-ssr', 'entry-server
 const { render, allRoutes, routeMeta, headTags, urlFor, SITE, ALLOW_INDEXING, projects } = ssr
 
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
+const manifest=JSON.parse(fs.readFileSync(path.join(dist,'.vite/manifest.json'),'utf8'))
+function criticalAssets(lang,p) {
+  const section=p.split('/')[0]
+  const name=p.startsWith('projects/')?'ProjectDetail':({'ai-lab':'EngineeringLab',architecture:'Architecture',about:'About',projects:'Projects',skills:'Skills',resume:'Resume',contact:'Contact'})[section] || (p?'ContentPage':null)
+  const files=new Set()
+  function collect(key) {
+    const item=manifest[key]
+    if(!item||files.has(item.file))return
+    files.add(item.file)
+    for(const dependency of item.imports||[])collect(dependency)
+  }
+  if(name)collect(`src/pages/${name}.jsx`)
+  const preloads=[...files].map(file=>`<link rel="modulepreload" href="/${file}" />`)
+  const fonts=lang==='fa'?['vazirmatn-arabic-wght-normal-']:['manrope-latin-wght-normal-','syne-latin-wght-normal-']
+  for(const prefix of fonts) {
+    const font=fs.readdirSync(path.join(dist,'assets')).find(file=>file.startsWith(prefix)&&file.endsWith('.woff2'))
+    if(font)preloads.push(`<link rel="preload" as="font" type="font/woff2" href="/assets/${font}" crossorigin />`)
+  }
+  return preloads.join('\n    ')
+}
 if (!template.includes('<!--app-head-->') || !template.includes('<!--app-html-->')) {
   throw new Error('index.html is missing the <!--app-head--> / <!--app-html--> markers')
 }
@@ -37,7 +57,7 @@ for (const { lang, path: p } of routes) {
   const url = `/${lang}/${p ? `${p}/` : ''}`
   const meta = routeMeta(lang, p)
   // The portrait is the largest paint on the home page: fetch it early.
-  const extra = '' // Hero is HTML + a lazy WebGL scene; no unused portrait preload.
+  const extra = criticalAssets(lang,p)
   write(path.join(lang, p, 'index.html'), page(url, meta, extra))
 }
 

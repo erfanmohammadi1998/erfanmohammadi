@@ -1,6 +1,5 @@
-import ContentPage from './pages/ContentPage'
 import { contentPages } from './data/content-pages'
-import { useEffect } from 'react'
+import { Suspense, useEffect } from 'react'
 import { Routes, Route, Navigate, Outlet, useParams, useLocation } from 'react-router-dom'
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext'
 import { supportedLangs, defaultLang } from './i18n/translations'
@@ -12,21 +11,11 @@ import Preloader from './components/Preloader'
 import Cursor from './components/Cursor'
 import Backdrop from './components/Backdrop'
 import ScrollProgress from './components/ScrollProgress'
-import Home from './pages/HomeV2'
-import AiLab from './pages/EngineeringLab'
-import Architecture from './pages/Architecture'
-import About from './pages/About'
-import Projects from './pages/Projects'
-import ProjectDetail from './pages/ProjectDetail'
-import Skills from './pages/Skills'
-import Resume from './pages/Resume'
-import Contact from './pages/Contact'
-import NotFound from './pages/NotFound'
 
-function LangGate() {
+function LangGate({ NotFound }) {
   const { lang } = useParams()
   if (!supportedLangs.includes(lang)) {
-    return <Navigate to={`/${defaultLang}/`} replace />
+    return <LanguageProvider><Layout invalidPage={<NotFound />} /></LanguageProvider>
   }
   return (
     <LanguageProvider>
@@ -35,27 +24,28 @@ function LangGate() {
   )
 }
 
-function Layout() {
+function Layout({ invalidPage }) {
   const { t } = useLanguage()
   return (
     <>
-      <SyncDocument />
+      <SyncDocument notFound={Boolean(invalidPage)} />
       <a className="skip-link" href="#main">{t('nav.skip')}</a>
       
       <Backdrop />
       
       <ScrollProgress />
       <Navbar />
-      <PageTransition />
+      <PageTransition invalidPage={invalidPage} />
     </>
   )
 }
 
-function SyncDocument() {
+function SyncDocument({ notFound=false }) {
   const { lang, dir } = useLanguage()
   const { pathname, hash } = useLocation()
 
   useEffect(() => {
+    document.documentElement.dataset.appReady = 'true'
     document.documentElement.lang = lang
     document.documentElement.dir = dir
   }, [lang, dir])
@@ -76,8 +66,8 @@ function SyncDocument() {
   }, [])
 
   useEffect(() => {
-    applyHead(routeMeta(lang, pathname.split('/').slice(2).join('/')))
-  }, [pathname, lang])
+    applyHead(routeMeta(lang, notFound ? '__not-found__' : pathname.split('/').slice(2).join('/')))
+  }, [pathname, lang, notFound])
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
@@ -91,24 +81,25 @@ function SyncDocument() {
   return null
 }
 
-function PageTransition() {
+function PageTransition({ invalidPage }) {
   const { pathname } = useLocation()
   return (
     <>
       <div key={`curtain-${pathname}`} className="curtain" aria-hidden="true" />
       <main id="main" key={pathname} className="page">
-        <Outlet />
+        <Suspense fallback={<div className="route-loading" role="status" aria-label="Loading"><i/><i/><i/></div>}>{invalidPage || <Outlet />}</Suspense>
       </main>
       <Footer />
     </>
   )
 }
 
-export default function App() {
+export default function App({ pages }) {
+  const { Home, AiLab, Architecture, About, Projects, ProjectDetail, Skills, Resume, Contact, ContentPage, NotFound } = pages
   return (
     <Routes>
       <Route path="/" element={<Navigate to="/en/" replace />} />
-      <Route path="/:lang" element={<LangGate />}>
+      <Route path="/:lang" element={<LangGate NotFound={NotFound} />}>
         <Route index element={<Home />} />
         {Object.keys(contentPages).map(page => <Route key={page} path={page} element={<ContentPage page={page} />} />)}
         <Route path="ai-lab" element={<AiLab />} />

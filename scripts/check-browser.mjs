@@ -13,7 +13,9 @@ try{
   })
   await context.route('https://api.openai.com/**',route=>route.fulfill({status:503,body:'test-only'}))
   await context.route('https://formsubmit.co/ajax/**',route=>route.fulfill({status:200,contentType:'application/json',body:'{"success":"true"}'}))
-  const page=await context.newPage();page.setDefaultTimeout(20000);page.on('pageerror',e=>errors.push(e.message))
+  const page=await context.newPage();page.setDefaultTimeout(20000);
+  const navigate=page.goto.bind(page);page.goto=async(url,options)=>{for(let attempt=0;;attempt++){try{return await navigate(url,options)}catch(error){if(attempt>=2||!String(error).includes('ERR_ADDRESS_IN_USE'))throw error;await page.waitForTimeout(500)}}};
+  page.on('pageerror',e=>errors.push(e.message))
   await page.goto(`${base}/`);await page.waitForURL('**/en/')
   for(const lang of ['en','fa','de']){
     await page.goto(`${base}/${lang}/`);await page.locator('h1').waitFor()
@@ -73,6 +75,10 @@ try{
   await page.goto(`${base}/en/projects/avana-language-academy/`);await page.locator('.pd-cover').click();await page.getByRole('dialog').waitFor();await page.keyboard.press('Escape')
   assert(await page.locator('.pd-cover').evaluate(el=>el===document.activeElement))
   assert((await page.locator('main').innerText()).includes('14-day'))
+  await page.goto(`${base}/404.html`)
+  await page.waitForTimeout(300)
+  assert(page.url().endsWith('/404.html'),'Unknown URLs must not redirect to the homepage')
+  assert((await page.locator('meta[name=robots]').getAttribute('content')).includes('noindex'))
   await context.close()
   const reduced=await browser.newContext({reducedMotion:'reduce'}),quiet=await reduced.newPage();await quiet.goto(`${base}/en/`);assert.equal(await quiet.locator('.universe canvas').count(),0);await reduced.close()
   if(!owner){const context=await browser.newContext({javaScriptEnabled:false}),page=await context.newPage();await page.goto(`${base}/fa/`);assert((await page.locator('h1').innerText()).trim());await context.close()}

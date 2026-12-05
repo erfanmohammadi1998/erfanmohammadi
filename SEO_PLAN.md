@@ -36,3 +36,7 @@ https://developers.google.com/search/docs/fundamentals/seo-starter-guide
 ## AI Lab discoverability
 
 Six experiments have independent translated URLs, unique titles/descriptions, visible explanatory lessons, canonical/hreflang, LearningResource structured data and real menu links. All 102 routes are prerendered and included in the sitemap. Existing query links select the canonical child route in the browser. Search Console access is not available; no submission or ranking improvement is claimed.
+
+## Latest crawl and account status
+
+The full 102-route local HTTP crawl passed, including 51 legacy paths, exactly one heading per page, unique titles, locale alternates, valid JSON-LD and sitemap counts. scripts/seo-audit.mjs repeats this against the live production domain with canonical/indexing assertions. Invalid language prefixes now render a noindex not-found page without a client redirect to home. Route code splitting preserves complete static HTML. Sitemap is already advertised in robots.txt; Google deprecated public sitemap ping, so no fake ping success is reported. Actual sitemap submission and index coverage require Search Console authorization. Gmail access does not grant that scope; OpenSEO connection is pending owner action.

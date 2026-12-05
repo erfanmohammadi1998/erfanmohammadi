@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../i18n/LanguageContext'
-import { projectCopy } from '../data/projects'
+import { projectCopy } from '../data/project-summaries'
 import Icon from './Icon'
 
 // Featured work. On wide screens the section pins and vertical scrolling

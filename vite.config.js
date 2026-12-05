@@ -21,5 +21,5 @@ export default defineConfig(({ mode, command }) => {
     embeddingModel: env.OWNER_EMBEDDING_MODEL || '',
     embeddingKey: enabled ? env.OWNER_EMBEDDING_API_KEY || '' : '',
   }
-  return { plugins: [react()], define: { __OWNER_AI_CONFIG__: JSON.stringify(config) } }
+  return { plugins: [react()], build:{ manifest:true }, define: { __OWNER_AI_CONFIG__: JSON.stringify(config) } }
 })

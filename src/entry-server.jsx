@@ -1,3 +1,4 @@
+import { serverPages } from './server-pages'
 // Server entry used only at build time (scripts/prerender.mjs) to turn
 // each route into static HTML that search engines and link previews read.
 import { renderToString } from 'react-dom/server'
@@ -12,7 +13,7 @@ export function render(url) {
   return renderToString(
     <StaticRouter location={url}>
       <ThemeProvider>
-        <App />
+        <App pages={serverPages} />
       </ThemeProvider>
     </StaticRouter>,
   )
@@ -26,3 +27,5 @@ export { semanticSearch } from './features/ai/embeddings'
 export { knowledgeFor } from './features/ai/knowledge'
 export { answerSources } from './features/ai/answers'
 export { sendTranscript, transcriptPayload, questionLanguage } from './features/ai/transcript'
+
+export { projectCopy as fullProjectCopy } from './data/projects'

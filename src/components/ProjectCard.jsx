@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../i18n/LanguageContext'
-import { projectCopy } from '../data/projects'
+import { projectCopy } from '../data/project-summaries'
 import Icon from './Icon'
 import { useV2 } from '../i18n/useV2'
 
