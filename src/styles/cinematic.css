@@ -3,6 +3,8 @@
 @keyframes page-settle { from { transform:translateY(7px) } to { transform:none } }
 .space-copy>*,.space-copy h1>span,.space-copy h1>em { animation-name:hero-position; animation-duration:.75s }
 @keyframes hero-position { from { transform:translateY(15px) } to { transform:none } }
+/* Paint the main message immediately; motion belongs to the surrounding scene. */
+.space-copy h1,.space-copy h1>span,.space-copy h1>em,.space-copy .space-intro { animation:none }
 .space-hero:before { animation:none }
 .space-hero { overflow:clip }
 .space-hero-grid { gap:clamp(35px,5vw,85px); padding-top:12px }

@@ -18,23 +18,24 @@
     "scriptBytes": 1106817
   },
   "after": {
-    "lcpMs": 1092,
+    "lcpMs": 1000,
     "lcpElements": [
       {
-        "time": 1092,
+        "time": 1000,
         "tag": "P",
         "cls": "space-intro"
       }
     ],
     "scripts": [
       {
-        "name": "index-DjMRX4Na.js",
-        "bytes": 378166
+        "name": "index-DwCgrnJ2.js",
+        "bytes": 378360,
+        "encodedBytes": 378360
       }
     ],
     "canvas": 0,
     "overflow": false,
-    "scriptBytes": 378166
+    "scriptBytes": 378360
   },
   "initial_js_reduction_percent": 65.8,
   "limits": [
@@ -42,5 +43,25 @@
     "Three.js remains a roughly 540 KB uncompressed lazy chunk; mobile loads it only after scrolling the scene into view.",
     "Main bundle remains roughly 378 KB uncompressed / 130 KB gzip.",
     "Search Console is not connected; no sitemap submission, index coverage or ranking gain is claimed."
-  ]
+  ],
+  "production_after": {
+    "lcpMs": 2724,
+    "lcpElements": [
+      {
+        "time": 2724,
+        "tag": "SPAN",
+        "cls": ""
+      }
+    ],
+    "scripts": [
+      {
+        "name": "index-B8e2DS9Z.js",
+        "bytes": 378360,
+        "encodedBytes": 130447
+      }
+    ],
+    "canvas": 0,
+    "overflow": false,
+    "scriptBytes": 378360
+  }
 }

@@ -1,0 +1,521 @@
+{
+  "checkedAt": "2026-12-05T12:36:14.743Z",
+  "base": "https://erfanmohammadi.ir",
+  "result": "passed",
+  "pages": 102,
+  "legacyPreserved": 51,
+  "sitemapEntries": 102,
+  "searchConsole": "Not connected; index coverage and sitemap submission are not claimed",
+  "results": [
+    {
+      "url": "/de/",
+      "status": 200,
+      "title": "Erfan Mohammadi | KI-Engineer | Backend- &amp; Softwareentwickler"
+    },
+    {
+      "url": "/de/about/",
+      "status": 200,
+      "title": "Über mich | Erfan Mohammadi | KI-Engineer | Backend- &amp; Softwareentwickler"
+    },
+    {
+      "url": "/de/ai-engineering/",
+      "status": 200,
+      "title": "KI-Engineering | Erfan Mohammadi"
+    },
+    {
+      "url": "/de/ai-lab/",
+      "status": 200,
+      "title": "KI-Labor | Erfan Mohammadi"
+    },
+    {
+      "url": "/de/ai-lab/agent-workflows/",
+      "status": 200,
+      "title": "KI-Agenten: Workflows und Tool Calling | Erfan Mohammadi"
+    },
+    {
+      "url": "/de/ai-lab/neural-network/",
+      "status": 200,
+      "title": "Neuronale Netze: Schichten und Verbindungen | Erfan Mohammadi"
+    },
+    {
+      "url": "/de/ai-lab/prompt-lab/",
+      "status": 200,
+      "title": "Prompt-Labor: Anweisungen, Kontext und Ausgabe | Erfan Mohammadi"
+    },
+    {
+      "url": "/de/ai-lab/rag-playground/",
+      "status": 200,
+      "title": "RAG Playground: vom Dokument zur belegten Antwort | Erfan Mohammadi"
+    },
+    {
+      "url": "/de/ai-lab/semantic-search/",
+      "status": 200,
+      "title": "Semantische Suche mit Embeddings | Erfan Mohammadi"
+    },
+    {
+      "url": "/de/ai-lab/vector-space/",
+      "status": 200,
+      "title": "Vektorraum und Kosinusähnlichkeit | Erfan Mohammadi"
+    },
+    {
+      "url": "/de/architecture/",
+      "status": 200,
+      "title": "Architektur | Erfan Mohammadi"
+    },
+    {
+      "url": "/de/contact/",
+      "status": 200,
+      "title": "Kontakt | Erfan Mohammadi | KI-Engineer | Backend- &amp; Softwareentwickler"
+    },
+    {
+      "url": "/de/engineering/",
+      "status": 200,
+      "title": "Mein Verständnis von Engineering | Erfan Mohammadi"
+    },
+    {
+      "url": "/de/insights/",
+      "status": 200,
+      "title": "Engineering-Notizen | Erfan Mohammadi"
+    },
+    {
+      "url": "/de/insights/retrieval-and-generation/",
+      "status": 200,
+      "title": "Retrieval, Embeddings und Generierung: Was dieses KI-Labor tatsächlich ausführt | Erfan Mohammadi"
+    },
+    {
+      "url": "/de/projects/",
+      "status": 200,
+      "title": "Portfolio | Unternehmenssoftware, Dashboards &amp; Web-Apps · Erfan Mohammadi"
+    },
+    {
+      "url": "/de/projects/ai-assistant/",
+      "status": 200,
+      "title": "KI-Assistent: lokale Modelle und Retrieval | Erfan Mohammadi"
+    },
+    {
+      "url": "/de/projects/avana-language-academy/",
+      "status": 200,
+      "title": "Avana: Cloud-Verwaltung für Bildungszentren | Erfan Mohammadi"
+    },
+    {
+      "url": "/de/projects/dezast/",
+      "status": 200,
+      "title": "DezAst: lokale Angebote in Dezful | Erfan Mohammadi"
+    },
+    {
+      "url": "/de/projects/document-management/",
+      "status": 200,
+      "title": "Intelligentes Dokumentenmanagement | Erfan Mohammadi"
+    },
+    {
+      "url": "/de/projects/houshiva-asset/",
+      "status": 200,
+      "title": "Houshiva Track: QR-basierte Nachverfolgung von Betriebsmitteln mit mobiler Inventur | Erfan Mohammadi"
+    },
+    {
+      "url": "/de/projects/instagram-automation/",
+      "status": 200,
+      "title": "Instagram-Kommentar-zu-DM-Automatisierung | Erfan Mohammadi"
+    },
+    {
+      "url": "/de/projects/intelligent-asset-valuation/",
+      "status": 200,
+      "title": "Intelligente Produktpreisanfrage &amp; Vermögensbewertung | Erfan Mohammadi"
+    },
+    {
+      "url": "/de/projects/karnama-job-search/",
+      "status": 200,
+      "title": "Karnama: smarte Jobsuche-App | Erfan Mohammadi"
+    },
+    {
+      "url": "/de/projects/management-dashboard-analytics/",
+      "status": 200,
+      "title": "Management-Dashboard und Leistungsanalyse | Erfan Mohammadi"
+    },
+    {
+      "url": "/de/projects/market-intelligence-platform/",
+      "status": 200,
+      "title": "Marktradar: Plattform zur Preisbeobachtung von Wettbewerbern | Erfan Mohammadi"
+    },
+    {
+      "url": "/de/projects/rangnama-paint-visualizer/",
+      "status": 200,
+      "title": "Rangnama: KI-Farbvorschau für Gebäude | Erfan Mohammadi"
+    },
+    {
+      "url": "/de/projects/rezumeban-ats/",
+      "status": 200,
+      "title": "Rezumeban: Bewerbermanagement-System (ATS) | Erfan Mohammadi"
+    },
+    {
+      "url": "/de/projects/school-management/",
+      "status": 200,
+      "title": "Verwaltungssoftware für eine Berufsschule | Erfan Mohammadi"
+    },
+    {
+      "url": "/de/projects/ticket-management-system/",
+      "status": 200,
+      "title": "Ticketsystem für den internen Support | Erfan Mohammadi"
+    },
+    {
+      "url": "/de/projects/tidaland-pet-shop/",
+      "status": 200,
+      "title": "Website für den Zoofachhandel Tidaland | Erfan Mohammadi"
+    },
+    {
+      "url": "/de/resume/",
+      "status": 200,
+      "title": "Lebenslauf | Erfan Mohammadi | KI-Engineer | Backend- &amp; Softwareentwickler"
+    },
+    {
+      "url": "/de/services/",
+      "status": 200,
+      "title": "Leistungen | Erfan Mohammadi"
+    },
+    {
+      "url": "/de/skills/",
+      "status": 200,
+      "title": "Skills | Erfan Mohammadi | KI-Engineer | Backend- &amp; Softwareentwickler"
+    },
+    {
+      "url": "/en/",
+      "status": 200,
+      "title": "Erfan Mohammadi | AI Engineer | Backend &amp; Software Developer"
+    },
+    {
+      "url": "/en/about/",
+      "status": 200,
+      "title": "About | Erfan Mohammadi | AI Engineer | Backend &amp; Software Developer"
+    },
+    {
+      "url": "/en/ai-engineering/",
+      "status": 200,
+      "title": "AI engineering | Erfan Mohammadi"
+    },
+    {
+      "url": "/en/ai-lab/",
+      "status": 200,
+      "title": "AI Lab | Erfan Mohammadi"
+    },
+    {
+      "url": "/en/ai-lab/agent-workflows/",
+      "status": 200,
+      "title": "AI agent workflows and tool calling | Erfan Mohammadi"
+    },
+    {
+      "url": "/en/ai-lab/neural-network/",
+      "status": 200,
+      "title": "Neural network: layers and connections | Erfan Mohammadi"
+    },
+    {
+      "url": "/en/ai-lab/prompt-lab/",
+      "status": 200,
+      "title": "Prompt lab: instructions, context and output | Erfan Mohammadi"
+    },
+    {
+      "url": "/en/ai-lab/rag-playground/",
+      "status": 200,
+      "title": "RAG playground: from document to grounded answer | Erfan Mohammadi"
+    },
+    {
+      "url": "/en/ai-lab/semantic-search/",
+      "status": 200,
+      "title": "Semantic search with embeddings | Erfan Mohammadi"
+    },
+    {
+      "url": "/en/ai-lab/vector-space/",
+      "status": 200,
+      "title": "Vector space and cosine similarity | Erfan Mohammadi"
+    },
+    {
+      "url": "/en/architecture/",
+      "status": 200,
+      "title": "Architecture | Erfan Mohammadi"
+    },
+    {
+      "url": "/en/contact/",
+      "status": 200,
+      "title": "Contact | Erfan Mohammadi | AI Engineer | Backend &amp; Software Developer"
+    },
+    {
+      "url": "/en/engineering/",
+      "status": 200,
+      "title": "How I think about engineering | Erfan Mohammadi"
+    },
+    {
+      "url": "/en/insights/",
+      "status": 200,
+      "title": "Engineering notes | Erfan Mohammadi"
+    },
+    {
+      "url": "/en/insights/retrieval-and-generation/",
+      "status": 200,
+      "title": "Retrieval, embeddings and generation: what this AI Lab actually runs | Erfan Mohammadi"
+    },
+    {
+      "url": "/en/projects/",
+      "status": 200,
+      "title": "Portfolio | Enterprise Software, Dashboards &amp; Web Apps · Erfan Mohammadi"
+    },
+    {
+      "url": "/en/projects/ai-assistant/",
+      "status": 200,
+      "title": "AI Assistant: local models and retrieval | Erfan Mohammadi"
+    },
+    {
+      "url": "/en/projects/avana-language-academy/",
+      "status": 200,
+      "title": "Avana: cloud management for training centers | Erfan Mohammadi"
+    },
+    {
+      "url": "/en/projects/dezast/",
+      "status": 200,
+      "title": "DezAst: local discovery in Dezful | Erfan Mohammadi"
+    },
+    {
+      "url": "/en/projects/document-management/",
+      "status": 200,
+      "title": "Smart document management system | Erfan Mohammadi"
+    },
+    {
+      "url": "/en/projects/houshiva-asset/",
+      "status": 200,
+      "title": "Houshiva Track: QR-based asset tracking with mobile stock-taking | Erfan Mohammadi"
+    },
+    {
+      "url": "/en/projects/instagram-automation/",
+      "status": 200,
+      "title": "Instagram comment-to-DM automation | Erfan Mohammadi"
+    },
+    {
+      "url": "/en/projects/intelligent-asset-valuation/",
+      "status": 200,
+      "title": "Intelligent product inquiry &amp; asset valuation | Erfan Mohammadi"
+    },
+    {
+      "url": "/en/projects/karnama-job-search/",
+      "status": 200,
+      "title": "Karnama: smart job search app | Erfan Mohammadi"
+    },
+    {
+      "url": "/en/projects/management-dashboard-analytics/",
+      "status": 200,
+      "title": "Management dashboard and performance analytics | Erfan Mohammadi"
+    },
+    {
+      "url": "/en/projects/market-intelligence-platform/",
+      "status": 200,
+      "title": "Market Radar: competitor price monitoring platform | Erfan Mohammadi"
+    },
+    {
+      "url": "/en/projects/rangnama-paint-visualizer/",
+      "status": 200,
+      "title": "Rangnama: AI paint visualizer for buildings | Erfan Mohammadi"
+    },
+    {
+      "url": "/en/projects/rezumeban-ats/",
+      "status": 200,
+      "title": "Rezumeban: recruitment and applicant tracking system (ATS) | Erfan Mohammadi"
+    },
+    {
+      "url": "/en/projects/school-management/",
+      "status": 200,
+      "title": "Technical school management software | Erfan Mohammadi"
+    },
+    {
+      "url": "/en/projects/ticket-management-system/",
+      "status": 200,
+      "title": "Support ticket management system | Erfan Mohammadi"
+    },
+    {
+      "url": "/en/projects/tidaland-pet-shop/",
+      "status": 200,
+      "title": "Tidaland pet shop website | Erfan Mohammadi"
+    },
+    {
+      "url": "/en/resume/",
+      "status": 200,
+      "title": "Résumé | Erfan Mohammadi | AI Engineer | Backend &amp; Software Developer"
+    },
+    {
+      "url": "/en/services/",
+      "status": 200,
+      "title": "Professional services | Erfan Mohammadi"
+    },
+    {
+      "url": "/en/skills/",
+      "status": 200,
+      "title": "Skills | Erfan Mohammadi | AI Engineer | Backend &amp; Software Developer"
+    },
+    {
+      "url": "/fa/",
+      "status": 200,
+      "title": "عرفان محمدی | مهندس هوش مصنوعی | توسعه‌دهنده بک‌اند و نرم‌افزار"
+    },
+    {
+      "url": "/fa/about/",
+      "status": 200,
+      "title": "درباره من | عرفان محمدی | مهندس هوش مصنوعی | توسعه‌دهنده بک‌اند و نرم‌افزار"
+    },
+    {
+      "url": "/fa/ai-engineering/",
+      "status": 200,
+      "title": "مهندسی هوش مصنوعی | عرفان محمدی"
+    },
+    {
+      "url": "/fa/ai-lab/",
+      "status": 200,
+      "title": "آزمایشگاه AI | عرفان محمدی"
+    },
+    {
+      "url": "/fa/ai-lab/agent-workflows/",
+      "status": 200,
+      "title": "گردش کار عامل هوش مصنوعی و فراخوانی ابزار | عرفان محمدی"
+    },
+    {
+      "url": "/fa/ai-lab/neural-network/",
+      "status": 200,
+      "title": "شبکه عصبی؛ لایه‌ها و ارتباط‌ها | عرفان محمدی"
+    },
+    {
+      "url": "/fa/ai-lab/prompt-lab/",
+      "status": 200,
+      "title": "آزمایشگاه پرامپت؛ دستور، زمینه و خروجی | عرفان محمدی"
+    },
+    {
+      "url": "/fa/ai-lab/rag-playground/",
+      "status": 200,
+      "title": "آزمایشگاه RAG؛ از سند تا پاسخ مستند | عرفان محمدی"
+    },
+    {
+      "url": "/fa/ai-lab/semantic-search/",
+      "status": 200,
+      "title": "جست‌وجوی معنایی با بردارهای embedding | عرفان محمدی"
+    },
+    {
+      "url": "/fa/ai-lab/vector-space/",
+      "status": 200,
+      "title": "فضای برداری و شباهت کسینوسی | عرفان محمدی"
+    },
+    {
+      "url": "/fa/architecture/",
+      "status": 200,
+      "title": "معماری | عرفان محمدی"
+    },
+    {
+      "url": "/fa/contact/",
+      "status": 200,
+      "title": "تماس | عرفان محمدی | مهندس هوش مصنوعی | توسعه‌دهنده بک‌اند و نرم‌افزار"
+    },
+    {
+      "url": "/fa/engineering/",
+      "status": 200,
+      "title": "نگاه من به مهندسی | عرفان محمدی"
+    },
+    {
+      "url": "/fa/insights/",
+      "status": 200,
+      "title": "یادداشت‌های مهندسی | عرفان محمدی"
+    },
+    {
+      "url": "/fa/insights/retrieval-and-generation/",
+      "status": 200,
+      "title": "بازیابی، امبدینگ و تولید پاسخ؛ آزمایشگاه AI واقعاً چه اجرا می‌کند؟ | عرفان محمدی"
+    },
+    {
+      "url": "/fa/projects/",
+      "status": 200,
+      "title": "نمونه‌کارهای عرفان محمدی | نرم‌افزار سازمانی، داشبورد و وب‌سایت"
+    },
+    {
+      "url": "/fa/projects/ai-assistant/",
+      "status": 200,
+      "title": "دستیار هوش مصنوعی؛ مدل محلی و بازیابی دانش | عرفان محمدی"
+    },
+    {
+      "url": "/fa/projects/avana-language-academy/",
+      "status": 200,
+      "title": "آوانا؛ نرم‌افزار ابری مدیریت آموزشگاه | عرفان محمدی"
+    },
+    {
+      "url": "/fa/projects/dezast/",
+      "status": 200,
+      "title": "دزاست؛ کشف کسب‌وکارهای دزفول | عرفان محمدی"
+    },
+    {
+      "url": "/fa/projects/document-management/",
+      "status": 200,
+      "title": "سامانه مدیریت مستندات هوشمند | عرفان محمدی"
+    },
+    {
+      "url": "/fa/projects/houshiva-asset/",
+      "status": 200,
+      "title": "هوشیوا ترک — ردیابی هوشمند دارایی‌ها با QR و موبایل | عرفان محمدی"
+    },
+    {
+      "url": "/fa/projects/instagram-automation/",
+      "status": 200,
+      "title": "اتوماسیون کامنت به دایرکت اینستاگرام | عرفان محمدی"
+    },
+    {
+      "url": "/fa/projects/intelligent-asset-valuation/",
+      "status": 200,
+      "title": "استعلام هوشمند قیمت کالا و ارزش‌گذاری دارایی | عرفان محمدی"
+    },
+    {
+      "url": "/fa/projects/karnama-job-search/",
+      "status": 200,
+      "title": "کارنما — اپلیکیشن جست‌وجوی هوشمند مشاغل | عرفان محمدی"
+    },
+    {
+      "url": "/fa/projects/management-dashboard-analytics/",
+      "status": 200,
+      "title": "داشبورد مدیریتی و تحلیل عملکرد سازمان | عرفان محمدی"
+    },
+    {
+      "url": "/fa/projects/market-intelligence-platform/",
+      "status": 200,
+      "title": "رادار بازار — پلتفرم هوشمند پایش قیمت رقبا | عرفان محمدی"
+    },
+    {
+      "url": "/fa/projects/rangnama-paint-visualizer/",
+      "status": 200,
+      "title": "رنگ‌نما — پیش‌نمایش هوشمند رنگ ساختمان با هوش مصنوعی | عرفان محمدی"
+    },
+    {
+      "url": "/fa/projects/rezumeban-ats/",
+      "status": 200,
+      "title": "رزومه‌بان — سامانه جذب و استخدام (ATS) | عرفان محمدی"
+    },
+    {
+      "url": "/fa/projects/school-management/",
+      "status": 200,
+      "title": "نرم‌افزار مدیریت هنرستان | عرفان محمدی"
+    },
+    {
+      "url": "/fa/projects/ticket-management-system/",
+      "status": 200,
+      "title": "سامانه مدیریت تیکت پشتیبانی | عرفان محمدی"
+    },
+    {
+      "url": "/fa/projects/tidaland-pet-shop/",
+      "status": 200,
+      "title": "وب‌سایت فروشگاه حیوانات خانگی تیدالند | عرفان محمدی"
+    },
+    {
+      "url": "/fa/resume/",
+      "status": 200,
+      "title": "رزومه | عرفان محمدی | مهندس هوش مصنوعی | توسعه‌دهنده بک‌اند و نرم‌افزار"
+    },
+    {
+      "url": "/fa/services/",
+      "status": 200,
+      "title": "خدمات حرفه‌ای | عرفان محمدی"
+    },
+    {
+      "url": "/fa/skills/",
+      "status": 200,
+      "title": "مهارت‌ها | عرفان محمدی | مهندس هوش مصنوعی | توسعه‌دهنده بک‌اند و نرم‌افزار"
+    }
+  ]
+}
