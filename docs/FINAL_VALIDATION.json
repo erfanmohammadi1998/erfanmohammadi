@@ -11,11 +11,12 @@
   "original_source_hashes": "unchanged",
   "original_status": "?? test.py\n",
   "new_git_remote": "https://github.com/erfanmohammadi1998/erfanmohammadi.git",
-  "deployment": "Success: GitHub Pages run 47512556046",
+  "deployment": "Success: GitHub Pages run 47513172278",
   "indexing": "Local staging default noindex; deployment explicitly enables indexing",
-  "deployed_commit": "4c61a9f5c9e0702d78210021c2f3f3a403dd6dac",
-  "deployment_url": "https://github.com/erfanmohammadi1998/erfanmohammadi/actions/runs/47512556046",
+  "deployed_commit": "3fef6bb1d8100addff92be3fdb55e21e17835b6e",
+  "deployment_url": "https://github.com/erfanmohammadi1998/erfanmohammadi/actions/runs/47513172278",
   "live_url": "https://erfanmohammadi.ir/",
   "live_checks": "Passed: HTTPS, English root, three locales, case studies, AI deep links, canonical/indexing, sitemap 102 entries, images/PDF, real 404",
-  "public_credentials": "None; public API generation/embedding service not configured"
+  "public_credentials": "Owner explicitly opted in: four Groq keys injected from Actions secrets into public browser bundle; never committed as plaintext",
+  "live_ai": "Prompt Lab button enabled; one real public browser chat returned HTTP 200 and output; see LIVE_AI_VERIFICATION.json"
 }
