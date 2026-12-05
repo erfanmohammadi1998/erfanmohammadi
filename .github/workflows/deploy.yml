@@ -25,11 +25,24 @@ jobs:
           cache: npm
       - uses: actions/configure-pages@v5
       - run: npm ci
-      - run: npm run check
+      - name: Validate and build with owner AI
+        run: |
+          node -e "if (!process.env.GROQ_API_KEY || !process.env.OWNER_AI_MODEL) throw new Error('Owner AI release configuration is missing')"
+          npm run check
+          node scripts/check-release-ai.mjs
         env:
           VITE_SITE_URL: https://erfanmohammadi.ir
           VITE_ALLOW_INDEXING: 'true'
-          ALLOW_PUBLIC_AI_KEY: 'false'
+          # Explicit owner opt-in: static browser builds expose these keys.
+          # Keep source configuration in GitHub Secrets, never in committed files.
+          ALLOW_PUBLIC_AI_KEY: 'true'
+          OWNER_AI_PROVIDER: groq
+          OWNER_AI_MODEL: openai/gpt-oss-20b
+          OWNER_AI_REASONING_EFFORT: low
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_FALLBACK_API_KEY: ${{ secrets.GROQ_FALLBACK_API_KEY }}
+          GROQ_FALLBACK_API_KEY_2: ${{ secrets.GROQ_FALLBACK_API_KEY_2 }}
+          GROQ_FALLBACK_API_KEY_3: ${{ secrets.GROQ_FALLBACK_API_KEY_3 }}
       - run: printf 'erfanmohammadi.ir\n' > dist/CNAME
       - uses: actions/upload-pages-artifact@v3
         with:

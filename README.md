@@ -21,13 +21,13 @@ This machine also has a portable, SHA-256-verified Node 22.23.5 and npm in ignor
 - New dark-first homepage, lazy Three.js AI core, accessible static fallback, interactive neural/vector scenes and project architecture explorer.
 - Existing portfolio, galleries, resume/print/PDF, work history and contact composer preserved. New confirmed/planned projects have honest statuses and labeled conceptual images.
 - Browser-local retrieval/chunking/context assembly and sample-vector cosine experiment.
-- Optional direct API requests: streaming/non-streaming chat, embeddings-based semantic search, read-only model tool workflow, prompt editing and measured monitoring. Owner credentials are excluded from ordinary public builds; no billed request runs automatically.
+- Optional direct API requests: streaming/non-streaming chat, embeddings-based semantic search, read-only model tool workflow, prompt editing and measured monitoring. The owner explicitly enabled direct public Groq chat for the Pages release; no billed request runs automatically.
 - AI engineering, services, engineering approach and a technical note in all three languages.
 - Build-time HTML for 102 routes. Automated regression checks preserve all 51 legacy URLs.
 
 ## AI configuration
 
-Visitors only ask questions or choose an experiment. Provider, model and four bounded fallback key slots are configured by the owner in ignored .env.local. See docs/OWNER_AI.md and .env.example. The local Groq chat integration has returned a real successful response. Automated checks use controlled responses. Standard static builds exclude credentials; publishing direct browser keys requires explicit ALLOW_PUBLIC_AI_KEY opt-in and release approval.
+Visitors only ask questions or choose an experiment. Provider, model and four bounded fallback key slots are configured by the owner in ignored .env.local. See docs/OWNER_AI.md and .env.example. The local Groq chat integration has returned a real successful response. Automated checks use controlled responses. Ordinary local static builds exclude credentials; the owner explicitly opted the public Pages release in via repository Actions secrets; publishing direct browser keys requires explicit ALLOW_PUBLIC_AI_KEY opt-in and release approval.
 
 The existing email and mailto contact composer remain. The homepage now includes a functional architecture builder and animated system concept. Current professional CV details enrich the existing history; project covers are unique labeled conceptual art, and Avana uses refreshed real Houshiva screenshots.
 

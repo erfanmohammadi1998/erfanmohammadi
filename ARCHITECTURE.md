@@ -38,3 +38,5 @@ Keep existing language/project paths. Generate actual HTML per route; do not rel
 ## 2026-12-05 updates
 
 English is now the root entry and hreflang x-default. All old language/project routes remain. The hero includes a large animated concept scene and a functional local system builder (create, move, resize, edit, undo and JSON export). Site colors are mint and lime. Four Groq owner slots have bounded key fallback; see docs/OWNER_AI.md. Current CV evidence enriches content and confirms pgvector. Current Avana product images/details were refreshed from Houshiva; original project slug and old image URLs are retained.
+
+Public AI activation was explicitly requested after the first release. deploy.yml now sets ALLOW_PUBLIC_AI_KEY=true and supplies four Groq keys through repository Actions secrets. This changes browser output visibility, not plaintext Git storage. No embedding service was inferred from chat credentials.

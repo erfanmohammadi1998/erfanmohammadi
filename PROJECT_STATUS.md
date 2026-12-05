@@ -10,7 +10,7 @@ English is the default entry; English, Persian and German remain complete. The h
 
 Project cases were enriched with confirmed professional CV evidence and honest planned/delivered labels. Avana has seven current Houshiva screenshots and updated 14-day trial/product details. Four other projects have unique labeled concept art. Raw supplied private CV data was not published. See docs/CONTENT_PROVENANCE.md.
 
-AI visitors never configure keys. Owner-only ignored local settings support bounded Groq fallback. One real short chat succeeded locally; automated checks use controlled responses. Public builds exclude provider keys, so live generation and embeddings require a separately configured service; local retrieval, chunking, vectors and other educational interactions work without it. See docs/OWNER_AI.md.
+AI visitors never configure keys. Owner-only ignored local settings support bounded Groq fallback. One real short chat succeeded locally; automated checks use controlled responses. The owner subsequently explicitly requested public Groq activation. The release workflow now opts in using four repository Actions secrets; compiled browser credentials are publicly extractable, as disclosed. Chat is configured for public generation; embeddings still require a separately configured compatible service. Local retrieval, chunking and educational interactions remain available. See docs/OWNER_AI.md.
 
 ## Validation and release
 

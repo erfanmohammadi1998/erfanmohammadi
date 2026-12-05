@@ -14,6 +14,10 @@ Controlled tests cover four-key rotation, healthy-key reuse, invalid input and n
 
 ## Static hosting boundary
 
-The development server reads owner configuration automatically. Regular production builds strip real keys by default. ALLOW_PUBLIC_AI_KEY=true is an explicit opt-in for direct static browser operation; then all bundled keys are extractable from the browser. Ignoring .env.local in Git does not make a client bundle secret. No such output has been published. An alternative future relay would require a separately agreed hosting choice; no backend/relay is silently introduced.
+The development server reads owner configuration automatically. Regular production builds strip real keys by default. ALLOW_PUBLIC_AI_KEY=true is an explicit opt-in for direct static browser operation; then all bundled keys are extractable from the browser. Ignoring .env.local in Git does not make a client bundle secret. The owner explicitly requested public activation on 2026-12-05 after disclosure of browser visibility. The Pages workflow now opts in and reads four Groq inputs from repository Actions secrets. Secrets protect source/build configuration; the resulting browser bundle exposes the configured keys. Ordinary local builds remain opted out. An alternative future relay would require a separately agreed hosting choice; no backend/relay is silently introduced.
 
 The local 5173 preview remains available at the user's request. Automated browser checks intercept model requests; do not run a broad live-key load test.
+
+## Public activation
+
+The deployment workflow validates that all four configured slots and the selected model reach the browser bundle. Chat powers Ask Erfan, RAG answers, tool workflows and Prompt Lab without visitor credentials. Semantic search still needs a compatible embedding service; Groq chat keys alone do not enable embeddings. Live activation is verified with one short real prompt after deployment, not a broad billed load test.

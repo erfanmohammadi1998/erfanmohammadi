@@ -24,7 +24,7 @@ Target identity and public aliases come from src/data/profile.js and the visible
 
 ## Deployment limits
 
-Root-domain paths are currently supported. Repository-subpath previews require a separate asset/router/prerender base-path pass before being claimed compatible. The owner approved publication to the new repository/custom domain on 2026-12-05. Local Groq integration has been checked with a real response; public release excludes provider credentials.
+Root-domain paths are currently supported. Repository-subpath previews require a separate asset/router/prerender base-path pass before being claimed compatible. The owner approved publication to the new repository/custom domain on 2026-12-05. Local Groq integration has been checked with a real response; the owner later explicitly enabled Groq keys in public browser output.
 
 ## Official references
 
