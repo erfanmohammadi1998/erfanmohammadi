@@ -1,28 +1,21 @@
 # Project status
 
-2026-12-02, Asia/Tehran. Independent folder: D:/projects-new-erfan/ErfanMohammadi-New.
+2026-12-05, Asia/Tehran. Independent folder: D:/projects-new-erfan/ErfanMohammadi-New.
 
-## Completed in this development pass
+## Current implementation
 
-Static/frontend architecture replaces the mandatory backend proposal. React/Vite retained; security advisories justified upgrading build tooling and React Router. New logic uses TypeScript, lazy Three.js and modular local retrieval/provider/tool/embedding code. The latest npm audit reports zero known vulnerabilities.
+English is the default entry; English, Persian and German remain complete. The homepage uses a mint/lime palette, a larger layered animated core and a functional local system builder (create, move, resize, edit, undo, export). Persian hero headings have no periods. WebGL is lazy and reduced-motion/visibility aware.
 
-New homepage and identity, AI Lab, architecture explorer, AI engineering/services/engineering/insight pages, verified/planned project additions, honest state/illustration labels and all three languages are implemented. Mailto and the existing email remain the primary contact method by latest user instruction. No external form service/account was created.
+102 localized pages are prerendered, including six independent AI experiment pages per language with unique metadata, lessons, real links and sitemap entries. All 51 legacy URLs pass regression checks. Original image and CV URLs remain valid. Search Console verification is preserved, but account data and ranking gains have not been claimed.
 
-84 localized pages are prerendered; all 51 legacy URLs pass migration checks. Name aliases come from central profile configuration and visible Persian copy. Staging is noindex, canonical origin is configurable; a local release-indexing check passed and staging output was restored. No ranking or Search Console traffic claims are made.
+Project cases were enriched with confirmed professional CV evidence and honest planned/delivered labels. Avana has seven current Houshiva screenshots and updated 14-day trial/product details. Four other projects have unique labeled concept art. Raw supplied private CV data was not published. See docs/CONTENT_PROVENANCE.md.
 
-Portable Node 22.23.5 and npm are installed inside ignored .tools only. No global installation or original-project dependency changes. Local Chrome tests cover locale direction, mobile overflow/menu, retrieval/chunking, vector math, controlled streaming and embedding API responses, provider key clearing, architecture selection and reduced motion. Provider/unit checks also cover tool allowlisting, fragmented SSE, missing completion markers and HTTP/config errors. No paid model calls were sent.
+AI visitors never configure keys. Owner-only ignored local settings support bounded Groq fallback. One real short chat succeeded locally; automated checks use controlled responses. Public builds exclude provider keys, so live generation and embeddings require a separately configured service; local retrieval, chunking, vectors and other educational interactions work without it. See docs/OWNER_AI.md.
 
-## Limits and remaining review
+## Validation and release
 
-- Real provider/CORS/model availability still needs a valid user key; controlled tests cannot prove live provider access.
-- Visuals are an initial working 3D implementation. The full cinematic master brief remains the target; art-direction review, richer transition choreography and broader accessibility/performance measurement are not declared complete.
-- The Three.js dynamic chunk is about 132 KB gzip and emits a >500 KB uncompressed warning. It is separate from the main bundle and not needed for meaningful HTML. Further tuning remains possible.
-- Root-domain hosting is supported; repository-subpath preview requires a separate complete base-path pass.
-- New project details are limited to confirmed source/user statements; unknown vector DB, project completion and integrations are not invented. Existing CV PDFs have not been regenerated with the new branding.
-- Changes are recorded in the independent local Git repository using the existing verified profile name/email as repository-local author settings. No global author configuration is changed. No remote, DNS or production changes are authorized.
+TypeScript, 102-page static/SEO checks, 51 legacy URLs, desktop/mobile Chrome, RTL, focus, reduced motion, local builder, controlled streaming and four-key failover passed. Original tracked source hashes and Git status remain unchanged. The production-indexing build is checked separately. Build tooling warns about main/Three.js chunk sizes; performance polish remains possible.
 
-## Safety evidence
+The owner explicitly approved pushing and deploying to the NEW erfanmohammadi1998/erfanmohammadi repository on 2026-12-05. Its custom domain and HTTPS were already configured by the owner. deploy.yml validates and publishes main pushes, or can run manually. This does not authorize mutation of the old source repository. Root-domain deployment is supported; repository-subpath hosting is not implemented. See docs/DEPLOYMENT.md. Deployment outcome is recorded separately after GitHub completes it.
 
-Original source file hashes are recorded in docs/MIGRATION_BASELINE.json and will be rechecked before handoff. Original test.py remains an existing untracked user file and is untouched. Only independent .github/workflows/validate.yml is active locally; the deployment template is an inactive .example file.
-
-Final validation: TypeScript, staging/release builds, 84 generated routes, 51 legacy URLs, Chrome interaction checks, dependency audit and original-source SHA-256/Git status checks passed. See docs/FINAL_VALIDATION.json.
+The local 5173 preview stays running at the owner's request. The full cinematic brief remains the artistic target; no claim that all future visual/performance refinement is finished.

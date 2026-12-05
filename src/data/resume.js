@@ -1,3 +1,4 @@
+import { resumeAdditions } from './resume-evidence'
 import { projects } from './projects'
 
 // CV content, kept in step with the final PDFs (EN / DE / FA, Oct 2026).
@@ -287,3 +288,10 @@ export const cvProjects = [
   { year: { fa: '۱۴۰۳', en: '2024', de: '2024' }, title: { fa: 'سیستم مدیریت مستندات هوشمند سازمانی', en: 'Smart document management system', de: 'Intelligentes Dokumentenmanagementsystem' }, slug: 'document-management' },
   { year: { fa: '۱۴۰۲', en: '2023', de: '2023' }, title: { fa: 'سیستم مدیریت آموزشگاه زبان و بانک آموزش ویدیویی اشتراکی', en: 'Language school management system with a subscription video platform', de: 'Sprachschul-Managementsystem mit Video-Lernplattform im Abo' }, slug: 'avana-language-academy' },
 ]
+
+const currentRole = experience.find(job => job.key === 'alvan')
+currentRole.role = resumeAdditions.role
+for (const lang of ['fa','en','de']) currentRole.bullets[lang].push(...resumeAdditions.bullets.map(item => item[lang]))
+currentRole.tech = [...new Set([...currentRole.tech, 'PostgreSQL','pgvector','RAG','Ollama','LangChain','LangGraph'])]
+education[0].degree.en = "Bachelor's degree in Computer Engineering, Software (in progress)"
+education[0].degree.de = 'Bachelorstudium Computer Engineering, Schwerpunkt Software (laufend)'

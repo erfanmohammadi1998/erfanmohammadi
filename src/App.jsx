@@ -13,7 +13,7 @@ import Cursor from './components/Cursor'
 import Backdrop from './components/Backdrop'
 import ScrollProgress from './components/ScrollProgress'
 import Home from './pages/HomeV2'
-import AiLab from './pages/AiLab'
+import AiLab from './pages/EngineeringLab'
 import Architecture from './pages/Architecture'
 import About from './pages/About'
 import Projects from './pages/Projects'
@@ -53,7 +53,7 @@ function Layout() {
 
 function SyncDocument() {
   const { lang, dir } = useLanguage()
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
 
   useEffect(() => {
     document.documentElement.lang = lang
@@ -76,9 +76,17 @@ function SyncDocument() {
   }, [])
 
   useEffect(() => {
-    scrollToTop(true)
     applyHead(routeMeta(lang, pathname.split('/').slice(2).join('/')))
   }, [pathname, lang])
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null
+      if (target) target.scrollIntoView({ block: 'start' })
+      else scrollToTop(true)
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [pathname, hash])
 
   return null
 }
@@ -99,11 +107,12 @@ function PageTransition() {
 export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<Navigate to="/fa/" replace />} />
+      <Route path="/" element={<Navigate to="/en/" replace />} />
       <Route path="/:lang" element={<LangGate />}>
         <Route index element={<Home />} />
         {Object.keys(contentPages).map(page => <Route key={page} path={page} element={<ContentPage page={page} />} />)}
         <Route path="ai-lab" element={<AiLab />} />
+        <Route path="ai-lab/:labExperiment" element={<AiLab />} />
         <Route path="architecture" element={<Architecture />} />
         <Route path="about" element={<About />} />
         <Route path="projects" element={<Projects />} />

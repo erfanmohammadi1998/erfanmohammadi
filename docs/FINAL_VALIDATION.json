@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-02",
+  "date": "2026-12-05",
   "timezone": "Asia/Tehran",
   "typecheck": "passed",
   "build": "passed",
-  "static_routes": 84,
+  "static_routes": 102,
   "legacy_routes_preserved": 51,
-  "browser": "Chrome desktop/mobile, en/fa/de, keyboard and reduced motion; controlled API responses",
+  "browser": "Chrome desktop/mobile, en/fa/de, keyboard, reduced motion, builder and controlled four-key failover; no visitor credentials fields",
   "audit": "0 known vulnerabilities",
-  "real_provider_calls": "not tested; no key supplied",
+  "real_provider_calls": "One real short Groq chat and authenticated models checks succeeded locally; automated tests mocked",
   "original_source_hashes": "unchanged",
   "original_status": "?? test.py\n",
-  "new_git_remote": null,
-  "deployment": "not performed",
-  "indexing": "staging noindex; release config tested locally"
+  "new_git_remote": "https://github.com/erfanmohammadi1998/erfanmohammadi.git",
+  "deployment": "Authorized; pending GitHub Actions completion",
+  "indexing": "Local staging default noindex; deployment explicitly enables indexing"
 }

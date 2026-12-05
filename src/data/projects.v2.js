@@ -5,14 +5,14 @@ export const newProjects = [
     "category": "software",
     "status": "deployed",
     "featured": true,
-    "cover": "/portfolio/ai-architecture.svg",
+    "cover": "/portfolio/ai-assistant-concept.webp",
     "gallery": [],
     "tech": [
       "Python",
       "Django",
       "Ollama",
       "Local LLMs",
-      "RAG"
+      "RAG", "PostgreSQL", "pgvector"
     ],
     "illustration": true
   },
@@ -22,7 +22,7 @@ export const newProjects = [
     "category": "software",
     "status": "documented",
     "featured": false,
-    "cover": "/portfolio/ai-architecture.svg",
+    "cover": "/portfolio/asset-valuation-concept.webp",
     "gallery": [],
     "tech": [
       "Django",
@@ -37,7 +37,7 @@ export const newProjects = [
     "category": "software",
     "status": "planning",
     "featured": false,
-    "cover": "/portfolio/ai-architecture.svg",
+    "cover": "/portfolio/dezast-concept.webp",
     "gallery": [],
     "tech": [],
     "illustration": true
@@ -48,7 +48,7 @@ export const newProjects = [
     "category": "software",
     "status": "development",
     "featured": false,
-    "cover": "/portfolio/ai-architecture.svg",
+    "cover": "/portfolio/instagram-automation-concept.webp",
     "gallery": [],
     "tech": [],
     "illustration": true

@@ -43,16 +43,16 @@ for (const { lang, path: p } of routes) {
 
 // Unknown URLs: GitHub Pages serves this with a real 404 status. The app
 // boots on it too and shows the not-found page in the URL's language.
-write('404.html', page('/fa/404/', routeMeta('fa', '__not-found__')))
+write('404.html', page('/en/404/', routeMeta('en', '__not-found__')))
 
-// The bare domain points at the Persian home page.
+// The bare domain opens English by the latest owner decision.
 const alternates = ['fa', 'en', 'de']
   .map((l) => `<link rel="alternate" hreflang="${l}" href="${urlFor(l)}" />`)
   .join('\n    ')
 write(
   'index.html',
   `<!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -60,15 +60,15 @@ write(
     <meta name="description" content="Erfan Mohammadi | AI Engineer, Backend and Software Developer." />
     ${ALLOW_INDEXING ? '' : '<meta name="robots" content="noindex, nofollow" />'}
     <meta name="google-site-verification" content="tIw7dngvI5cilcEk74O3UoJ1YOu3Tw60KmYN6pUpV2k" />
-    <link rel="canonical" href="${urlFor('fa')}" />
+    <link rel="canonical" href="${urlFor('en')}" />
     ${alternates}
-    <link rel="alternate" hreflang="x-default" href="${urlFor('fa')}" />
+    <link rel="alternate" hreflang="x-default" href="${urlFor('en')}" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta http-equiv="refresh" content="0; url=/fa/" />
-    <script>location.replace('/fa/' + location.search + location.hash)</script>
+    <meta http-equiv="refresh" content="0; url=/en/" />
+    <script>location.replace('/en/' + location.search + location.hash)</script>
     <style>body{background:#0b0b0d;color:#f3f1ec;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0}a{color:#d4ff3a}</style>
   </head>
-  <body><a href="/fa/">erfanmohammadi.ir/fa/</a></body>
+  <body><a href="/en/">erfanmohammadi.ir/en/</a></body>
 </html>
 `,
 )
@@ -79,7 +79,7 @@ const bySlug = Object.fromEntries(projects.map((p) => [p.slug, p]))
 const urls = routes.map(({ lang, path: p }) => {
   const alts = ['fa', 'en', 'de']
     .map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${urlFor(l, p)}"/>`)
-    .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${urlFor('fa', p)}"/>`)
+    .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${urlFor('en', p)}"/>`)
     .join('\n')
   const proj = p.startsWith('projects/') ? bySlug[p.slice(9)] : null
   const images = proj

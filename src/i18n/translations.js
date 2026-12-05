@@ -1,3 +1,4 @@
+import { resumeAdditions } from '../data/resume-evidence'
 import { contentPages } from '../data/content-pages'
 import { v2Copy } from './v2'
 // UI copy for fa / en / de. Content that belongs to a project, a job or a
@@ -655,3 +656,5 @@ for (const lang of supportedLangs) {
 }
 
 for (const lang of supportedLangs) for (const [page, content] of Object.entries(contentPages)) translations[lang].nav[page] = content.title[lang]
+
+for (const lang of supportedLangs) translations[lang].about.story.push(...resumeAdditions.story.map(item => item[lang]))

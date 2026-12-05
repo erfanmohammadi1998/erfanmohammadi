@@ -18,6 +18,9 @@ for(const {lang,path:p} of routes){
   if(routeMeta(lang,p).noindex) assert(html.includes('noindex'), `Unsafe staging index: ${file}`)
 }
 const fa=fs.readFileSync('dist/fa/index.html','utf8')
+assert(fs.readFileSync('dist/index.html','utf8').includes('url=/en/'),'Root entry must open English')
+assert(fs.readFileSync('dist/en/projects/avana-language-academy/index.html','utf8').includes('14-day'))
+assert(fs.readFileSync('dist/en/projects/ai-assistant/index.html','utf8').includes('pgvector'))
 assert(fa.includes('ششکل') && fa.includes('عرفان محمدی'))
 assert(fs.readFileSync('dist/404.html','utf8').includes('noindex'))
 assert(!fs.readFileSync('dist/sitemap.xml','utf8').includes('<lastmod>'), 'Do not invent modification dates')
@@ -49,6 +52,23 @@ try {
   let called=false;globalThis.fetch=async()=>{called=true;return new Response('{}')}
   await assert.rejects(complete({...settings,key:''},[{role:'user',content:'test'}],new AbortController().signal),e=>e.code==='configuration')
   assert.equal(called,false)
+  const fallbackSettings={...settings,endpoint:'https://fallback.test/chat/completions',stream:false,key:'test-primary',fallbackKeys:['test-backup-1','test-backup-2','test-backup-3'],reasoningEffort:'low'}
+  let attempts=0;const attemptedKeys=new Set()
+  globalThis.fetch=async(_url,init)=>{
+    attempts++;attemptedKeys.add(init.headers.Authorization)
+    assert.equal(JSON.parse(init.body).reasoning_effort,'low')
+    return attempts<=3?new Response('{}',{status:429}):new Response(JSON.stringify({choices:[{message:{content:'Recovered'}}]}),{headers:{'content-type':'application/json'}})
+  }
+  const recovered=await complete(fallbackSettings,[{role:'user',content:'test'}],new AbortController().signal)
+  assert.equal(recovered.attempts,4);assert.equal(attemptedKeys.size,4)
+  await complete(fallbackSettings,[{role:'user',content:'test'}],new AbortController().signal)
+  assert.equal(attempts,5,'Healthy owner key should be preferred')
+  attempts=0;globalThis.fetch=async()=>{attempts++;return new Response('{}',{status:400})}
+  await assert.rejects(complete(fallbackSettings,[{role:'user',content:'test'}],new AbortController().signal))
+  assert.equal(attempts,1,'Bad input must not trigger key rotation')
+  attempts=0;globalThis.fetch=async()=>{attempts++;throw new Error('test network failure')}
+  await assert.rejects(complete(fallbackSettings,[{role:'user',content:'test'}],new AbortController().signal))
+  assert.equal(attempts,1,'Unknown network outcome must not be retried')
   assert.throws(()=>searchTool('shell','{}',sources))
   assert.throws(()=>searchTool('search_portfolio','{"query":"Django","command":"bad"}',sources))
   let step=0
@@ -60,3 +80,16 @@ try {
   assert.equal(semantic.matches[0].id,'a');assert.equal(semantic.matches[0].score,1)
 } finally {globalThis.fetch=originalFetch}
 console.log(`PASS: ${legacy.length} legacy URLs preserved; ${routes.length} prerendered routes, assets, locale/SEO metadata, retrieval and provider contracts verified.`)
+
+// Experiment URLs must be independently indexable and linked from the lab.
+for (const lang of ["en","fa","de"]) {
+  const titles = new Set()
+  for (const slug of ["rag-playground","agent-workflows","vector-space","neural-network","semantic-search","prompt-lab"]) {
+    const route = `ai-lab/${slug}`, html = fs.readFileSync(`dist/${lang}/${route}/index.html`, "utf8")
+    assert(html.includes(`href="/${lang}/${route}/"`))
+    assert(html.includes("lab-lesson"))
+    assert(routeMeta(lang,route).canonical.endsWith(`/${lang}/${route}/`))
+    titles.add(routeMeta(lang,route).title)
+  }
+  assert.equal(titles.size,6)
+}

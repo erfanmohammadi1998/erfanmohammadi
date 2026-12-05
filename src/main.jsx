@@ -10,6 +10,7 @@ import '@fontsource-variable/syne'
 import '@fontsource/instrument-serif/400-italic.css'
 import './styles/global.css'
 import './styles/v2.css'
+import './styles/refinement.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

@@ -1,6 +1,7 @@
 export interface Source { id: string; title: string; text: string; href: string }
 export interface Match extends Source { score: number }
-const tokens = (s: string): string[] => Array.from(s.normalize('NFKC').toLocaleLowerCase().replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').match(/[\p{L}\p{N}]+/gu) ?? [])
+const tokens = (s: string): string[] => Array.from(s.normalize('NFKC').toLocaleLowerCase().replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/\u200c/g, ' ').match(/[\p{L}\p{N}]+/gu) ?? [])
+const stopWords = new Set(['the','what','which','does','has','have','with','about','tell','built','find','and','for','from','that','this','me','an','is','of','to','in','on','are','can','how','his','erfan','mohammadi','چه','درباره','از','با','در','را','که','به','یک','ها','های','است','کن','بگو','عرفان','محمدی','welche','welchen','hat','mit','und','über','von','erzähl','erzähle','mir','ein','eine','der','die','das','ist'])
 export function chunkText(text: string, size = 90, overlap = 15): string[] {
   if (!Number.isInteger(size) || size < 2 || overlap < 0 || overlap >= size) throw new Error('Invalid chunk settings')
   const words = text.trim().split(/\s+/).filter(Boolean)
@@ -13,7 +14,7 @@ export function chunkText(text: string, size = 90, overlap = 15): string[] {
 }
 // Lexical retrieval: real local computation, deliberately not called embeddings.
 export function retrieve(query: string, sources: Source[], limit = 3): Match[] {
-  const terms = [...new Set(tokens(query))].filter(t => t.length > 1)
+  const terms = [...new Set(tokens(query))].filter(t => t.length > 1 && !stopWords.has(t))
   if (!terms.length) return []
   return sources.map(source => {
     const words = tokens(source.title + ' ' + source.text)

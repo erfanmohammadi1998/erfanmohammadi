@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fa" dir="rtl" data-theme="dark">
+<html lang="en" dir="ltr" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -23,7 +23,8 @@
           if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
         } catch (e) {}
         var l = location.pathname.split('/')[1];
-        if (l === 'en' || l === 'de') {
+        if (l === 'fa') { document.documentElement.lang = 'fa'; document.documentElement.dir = 'rtl'; }
+        else if (l === 'en' || l === 'de') {
           document.documentElement.lang = l;
           document.documentElement.dir = 'ltr';
         }

@@ -7,6 +7,7 @@ import Reveal, { useInView } from '../components/Reveal'
 import SplitWords from '../components/SplitWords'
 import CtaBlock from '../components/CtaBlock'
 import Icon from '../components/Icon'
+import { resumeAdditions } from '../data/resume-evidence'
 
 const groupIcon = { backend: 'server', database: 'database', frontend: 'browser', devops: 'layers', bi: 'chart', other: 'spark' }
 
@@ -20,7 +21,7 @@ function techUsage() {
 }
 
 export default function Skills() {
-  const { t, num } = useLanguage()
+  const { t, tx, num } = useLanguage()
   const C = useV2()
   const usage = techUsage()
   const max = usage[0]?.[1] || 1
@@ -40,6 +41,7 @@ export default function Skills() {
 
       <section className="container skills">
         <article className="skill-card"><h2>{C.aiTitle}</h2><p>{C.aiBody}</p><ul>{['LLMs', 'RAG', 'Ollama', 'Embeddings', 'Semantic Search', 'Tool Calling', 'Context Engineering'].map(name => <li key={name}><span dir="ltr">{name}</span></li>)}</ul></article>
+        {resumeAdditions.skillGroups.map(group=><article className="skill-card" key={group.title.en}><span className="section-label">{tx(resumeAdditions.evidenceLabel)}</span><h2>{tx(group.title)}</h2><ul>{group.items.map(name=><li key={name}><span dir="ltr">{name}</span></li>)}</ul></article>)}
         {skillGroups.map((g, i) => (
           <Reveal key={g.key} className="skill-card" delay={(i % 3) * 90} data-spot>
             <div className="skill-head">

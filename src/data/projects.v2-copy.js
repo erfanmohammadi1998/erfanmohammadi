@@ -1,10 +1,11 @@
+import { caseDepth } from './case-depth'
 const l=(en,fa,de)=>({en,fa,de})
 const entries={
   'ai-assistant':{
     title:l('AI Assistant: local models and retrieval','دستیار هوش مصنوعی؛ مدل محلی و بازیابی دانش','KI-Assistent: lokale Modelle und Retrieval'),
     lead:l('A practical assistant developed through deployment and real usage, connecting local language models to a Django backend.','دستیار کاربردی توسعه‌یافته تا استقرار و استفاده واقعی، با اتصال مدل‌های محلی به بک‌اند جنگو.','Ein praktischer Assistent, bis zur Bereitstellung und Nutzung entwickelt, mit lokalen Sprachmodellen und Django-Backend.'),
     problem:l('Connect document knowledge and language models inside a usable software application.','اتصال دانش اسناد و مدل‌های زبانی در یک نرم‌افزار قابل استفاده.','Dokumentenwissen und Sprachmodelle in einer nutzbaren Anwendung verbinden.'),
-    solution:l('Python and Django manage the application workflow; Ollama serves local language models, and RAG supplies retrieved knowledge. The system was deployed on a VPS. The specific vector database is not confirmed.','مدیریت جریان برنامه با پایتون و جنگو، اجرای مدل محلی با Ollama و بازیابی دانش با RAG. سیستم روی VPS مستقر شده است. نوع دقیق دیتابیس برداری تأیید نشده است.','Python und Django verwalten den Anwendungsablauf, Ollama führt lokale Modelle aus und RAG liefert abgerufenes Wissen. Das System wurde auf einem VPS bereitgestellt. Die konkrete Vektordatenbank ist nicht bestätigt.'),
+    solution:l('Python and Django manage the application workflow; Ollama serves local language models, and RAG supplies retrieved knowledge. The current résumé confirms PostgreSQL with pgvector for vector storage, embeddings and semantic retrieval. The project was developed from analysis and architecture through implementation and VPS deployment.','مدیریت جریان برنامه با پایتون و جنگو، اجرای مدل محلی با Ollama و بازیابی دانش با RAG. رزومه فعلی، PostgreSQL همراه pgvector را برای ذخیره برداری، امبدینگ و بازیابی معنایی تأیید می‌کند. پروژه از تحلیل و معماری تا پیاده‌سازی و استقرار روی VPS توسعه یافته است.','Python und Django verwalten den Anwendungsablauf, Ollama führt lokale Modelle aus und RAG liefert Wissen. Der aktuelle Lebenslauf bestätigt PostgreSQL mit pgvector für Vektorspeicherung, Embeddings und semantisches Retrieval. Das Projekt reicht von Analyse und Architektur bis zur Implementierung und VPS-Bereitstellung.'),
   },
   'intelligent-asset-valuation':{
     title:l('Intelligent product inquiry & asset valuation','استعلام هوشمند قیمت کالا و ارزش‌گذاری دارایی','Intelligente Produktpreisanfrage & Vermögensbewertung'),
@@ -26,3 +27,4 @@ const entries={
   },
 }
 export const newProjectCopy=Object.fromEntries(['en','fa','de'].map(lang=>[lang,Object.fromEntries(Object.entries(entries).map(([slug,e])=>[slug,{title:e.title[lang],lead:e.lead[lang],overview:e.lead[lang],problem:e.problem[lang],solution:e.solution[lang],build:[e.solution[lang]],features:[],result:e.lead[lang]}]))]))
+for (const lang of ['en','fa','de']) for (const [slug,details] of Object.entries(caseDepth[lang])) Object.assign(newProjectCopy[lang][slug],details)

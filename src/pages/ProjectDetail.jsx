@@ -37,7 +37,7 @@ export default function ProjectDetail() {
           {t('project.back')}
         </Link>
         <span className="pd-cat fade-in" style={{ animationDelay: '120ms' }}>{t(`projects.categories.${project.category}`)}</span>
-        <SplitWords as="h1" className="pd-title" text={c.title} immediate delay={160} stagger={45} />
+        <h1 className="pd-title">{c.title}</h1>
         {lang === 'fa' && project.name && (
           <p className="pd-en fade-in" lang="en" dir="ltr" style={{ animationDelay: '300ms' }}>{project.name}</p>
         )}
@@ -54,10 +54,11 @@ export default function ProjectDetail() {
               <Icon name="arrowUpRight" size={16} className="flip-rtl" />
             </a>
           )}
+          {project.source && <a className="link-underline" href={project.source} target="_blank" rel="noreferrer">{C.sourcePage}</a>}
           <dl className="pd-facts">
             <div>
               <dt>{t('project.stack')}</dt>
-              <dd dir="ltr">{project.tech.slice(0, 3).join(' · ')}</dd>
+              <dd dir={project.tech.length ? 'ltr' : undefined}>{project.tech.length ? project.tech.slice(0, 3).join(' / ') : C.stackPending}</dd>
             </div>
             <div>
               <dt>{t('project.gallery')}</dt>
@@ -89,7 +90,8 @@ export default function ProjectDetail() {
       <div className="container pd-narrow">
         <Reveal as="section" className="pd-section">
           <h2 className="pd-h">{t('project.overview')}</h2>
-          <p className="pd-overview">{c.overview}</p>
+          {c.overview.split(/\n\n+/).map((text,index) => <p key={index} className="pd-overview">{text}</p>)}
+          {c.role && <div className="project-contribution"><h3>{C.contribution}</h3><p>{c.role}</p></div>}
         </Reveal>
 
         <div className="pd-split">
@@ -101,12 +103,12 @@ export default function ProjectDetail() {
           <Reveal className="pd-box" delay={120} data-spot>
             <span className="pd-box-icon is-solution"><Icon name="check" size={18} /></span>
             <h3>{t('project.solution')}</h3>
-            <p>{c.solution}</p>
+            <div>{c.solution.split(/\n\n+/).map((text,index) => <p key={index}>{text}</p>)}</div>
           </Reveal>
         </div>
 
         <section className="pd-section">
-          <Reveal><h2 className="pd-h">{t('project.build')}</h2></Reveal>
+          <Reveal><h2 className="pd-h">{c.phase === 'planned' ? C.plannedApproach : t('project.build')}</h2></Reveal>
           <ol className="pd-build">
             {c.build.map((step, i) => (
               <Reveal as="li" key={i} delay={i * 50}>
@@ -118,7 +120,7 @@ export default function ProjectDetail() {
         </section>
 
         <section className="pd-section">
-          <Reveal><h2 className="pd-h">{t('project.features')}</h2></Reveal>
+          <Reveal><h2 className="pd-h">{c.phase === 'planned' ? C.plannedFeatures : t('project.features')}</h2></Reveal>
           <ul className="pd-features">
             {c.features.map((f, i) => (
               <Reveal as="li" key={i} delay={(i % 2) * 60} variant="fade">
@@ -130,12 +132,12 @@ export default function ProjectDetail() {
         </section>
 
         <Reveal className="pd-result" variant="scale" data-spot>
-          <h3>{t('project.result')}</h3>
+          <h3>{c.phase === 'planned' ? C.currentState : t('project.result')}</h3>
           <p>{c.result}</p>
         </Reveal>
 
         <Reveal as="section" className="pd-section">
-          <h2 className="pd-h">{t('project.tags')}</h2>
+          {tags.length > 0 && <h2 className="pd-h">{t('project.tags')}</h2>}
           <ul className="pd-tags">
             {tags.map((tag) => (
               <li key={tag} dir="auto">{tag}</li>

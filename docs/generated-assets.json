@@ -1,0 +1,45 @@
+{
+  "tool": "built-in image_gen",
+  "assets": [
+    {
+      "name": "ai-assistant",
+      "file": "public\\portfolio\\ai-assistant-concept.webp",
+      "dimensions": [
+        1586,
+        992
+      ],
+      "bytes": 94132,
+      "kind": "AI-generated concept art, not a screenshot"
+    },
+    {
+      "name": "asset-valuation",
+      "file": "public\\portfolio\\asset-valuation-concept.webp",
+      "dimensions": [
+        1586,
+        992
+      ],
+      "bytes": 116194,
+      "kind": "AI-generated concept art, not a screenshot"
+    },
+    {
+      "name": "dezast",
+      "file": "public\\portfolio\\dezast-concept.webp",
+      "dimensions": [
+        1586,
+        992
+      ],
+      "bytes": 411758,
+      "kind": "AI-generated concept art, not a screenshot"
+    },
+    {
+      "name": "instagram-automation",
+      "file": "public\\portfolio\\instagram-automation-concept.webp",
+      "dimensions": [
+        1586,
+        992
+      ],
+      "bytes": 78516,
+      "kind": "AI-generated concept art, not a screenshot"
+    }
+  ]
+}

@@ -49,7 +49,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="container section">
+      <section id="experience" className="container section">
         <SplitWords as="h2" className="section-title" text={t('about.experience')} />
         <ol className="timeline">
           {experience.map((job, i) => (

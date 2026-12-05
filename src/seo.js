@@ -1,3 +1,4 @@
+import { labSlugs, labLessons } from './data/lab-pages'
 import { v2Copy } from './i18n/v2'
 import { contentPages } from './data/content-pages'
 // Everything search engines and link previews see: per-page titles and
@@ -14,7 +15,7 @@ import { education } from './data/resume'
 export const SITE = (import.meta.env.VITE_SITE_URL || 'https://erfanmohammadi.ir').replace(/\/$/, '')
 export const ALLOW_INDEXING = import.meta.env.VITE_ALLOW_INDEXING === 'true'
 const locales = { fa: 'fa_IR', en: 'en_US', de: 'de_DE' }
-const pages = ['', 'about', 'projects', 'skills', 'resume', 'contact', 'ai-lab', 'architecture', ...Object.keys(contentPages)]
+const pages = ['', 'about', 'projects', 'skills', 'resume', 'contact', 'ai-lab', 'architecture', ...Object.keys(contentPages), ...Object.values(labSlugs).map(slug => `ai-lab/${slug}`)]
 
 const copy = {
   home: {
@@ -53,12 +54,14 @@ for (const lang of supportedLangs) {
   const name = profile.name[lang], role = profile.role[lang]
   copy.home[lang] = [`${name} | ${role}`, v2Copy(lang).seoHome]
   copy['ai-lab'] ||= {}; copy.architecture ||= {}
-  for (const key of ['about', 'resume', 'skills', 'contact']) { copy[key][lang][0] = `${translations[lang].nav[key]} | ${name} ? ${role}` }
+  for (const key of ['about', 'resume', 'skills', 'contact']) { copy[key][lang][0] = `${translations[lang].nav[key]} | ${name} | ${role}` }
   copy['ai-lab'][lang] = [`${translations[lang].nav['ai-lab']} | ${name}`, v2Copy(lang).labIntro]
   copy.architecture[lang] = [`${translations[lang].nav.architecture} | ${name}`, v2Copy(lang).architectureNote]
 }
 
 for (const [page, content] of Object.entries(contentPages)) copy[page] = Object.fromEntries(supportedLangs.map(lang => [lang, [`${content.title[lang]} | ${profile.name[lang]}`, content.lead[lang]]]))
+
+for (const [key, slug] of Object.entries(labSlugs)) copy[`ai-lab/${slug}`] = Object.fromEntries(supportedLangs.map(lang => [lang, [`${labLessons[key][lang][0]} | ${profile.name[lang]}`, labLessons[key][lang][1]]]))
 
 const crumbName = {
   home: { fa: 'خانه', en: 'Home', de: 'Start' },
@@ -196,6 +199,7 @@ export function routeMeta(lang, rawPath = '') {
   } else if (pages.includes(path)) {
     const key = path || 'home'
     ;[title, description] = copy[key][lang]
+    if (path.startsWith('ai-lab/')) graph.push({ '@type':'LearningResource', name:title, description, inLanguage:lang, url:urlFor(lang,path), learningResourceType:'Interactive tutorial', author:{ '@id':`${SITE}/#person` } })
     if (path === 'projects') {
       graph.push({
         '@type': 'CollectionPage',
@@ -237,7 +241,7 @@ export function routeMeta(lang, rawPath = '') {
   }
 
   const alternates = known
-    ? [...supportedLangs.map((l) => ({ hreflang: l, href: urlFor(l, path) })), { hreflang: 'x-default', href: urlFor('fa', path) }]
+    ? [...supportedLangs.map((l) => ({ hreflang: l, href: urlFor(l, path) })), { hreflang: 'x-default', href: urlFor('en', path) }]
     : []
 
   return {

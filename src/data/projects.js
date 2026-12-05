@@ -1,3 +1,4 @@
+import { avanaCopy } from './avana-current'
 import { newProjects, newProjectCopy } from './projects.v2'
 // Portfolio projects. The list, order, categories and images mirror
 // houshiva.ir/portfolio, minus a few projects left out on purpose
@@ -23,8 +24,11 @@ export const projects = [
     category: 'management-system',
     name: 'Avana',
     featured: true,
-    cover: img('avana-1'),
-    gallery: ['avana-2', 'avana-3', 'avana-4', 'avana-5', 'avana-6', 'avana-7'].map(img),
+    cover: '/portfolio/avana-current/avana-2.webp',
+    live: 'https://avana.houshiva.ir/',
+    source: 'https://houshiva.ir/products/avana',
+    sourceCheckedAt: '2026-12-05',
+    gallery: [1,3,4,5,6,7].map(i => `/portfolio/avana-current/avana-${i}.webp`),
     tech: ['Django', 'DRF', 'JWT', 'React', 'Chart.js', 'ReportLab'],
   },
   {
@@ -117,6 +121,7 @@ export const projects = [
 
 // Localized copy for one project; falls back to English, then Persian.
 export function projectCopy(project, lang) {
+  if (project.slug === 'avana-language-academy') return avanaCopy[lang] || avanaCopy.en
   return newProjectCopy[lang]?.[project.slug] ?? copy[lang]?.[project.slug] ?? copy.en[project.slug] ?? copy.fa[project.slug]
 }
 
