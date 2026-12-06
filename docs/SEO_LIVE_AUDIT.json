@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-05T12:36:14.743Z",
+  "checkedAt": "2026-12-06T05:11:15.755Z",
   "base": "https://erfanmohammadi.ir",
   "result": "passed",
-  "pages": 102,
+  "pages": 108,
   "legacyPreserved": 51,
-  "sitemapEntries": 102,
+  "sitemapEntries": 108,
   "searchConsole": "Not connected; index coverage and sitemap submission are not claimed",
   "results": [
     {
@@ -138,6 +138,11 @@
       "title": "Marktradar: Plattform zur Preisbeobachtung von Wettbewerbern | Erfan Mohammadi"
     },
     {
+      "url": "/de/projects/meeting-resolution-management/",
+      "status": 200,
+      "title": "Sitzungs-, Protokoll- und Beschlussverwaltung | Erfan Mohammadi"
+    },
+    {
       "url": "/de/projects/rangnama-paint-visualizer/",
       "status": 200,
       "title": "Rangnama: KI-Farbvorschau für Gebäude | Erfan Mohammadi"
@@ -151,6 +156,11 @@
       "url": "/de/projects/school-management/",
       "status": 200,
       "title": "Verwaltungssoftware für eine Berufsschule | Erfan Mohammadi"
+    },
+    {
+      "url": "/de/projects/shivaa-gallery/",
+      "status": 200,
+      "title": "Shivaa Gallery: Onlinehandel und stationärer Verkauf | Erfan Mohammadi"
     },
     {
       "url": "/de/projects/ticket-management-system/",
@@ -308,6 +318,11 @@
       "title": "Market Radar: competitor price monitoring platform | Erfan Mohammadi"
     },
     {
+      "url": "/en/projects/meeting-resolution-management/",
+      "status": 200,
+      "title": "Meeting, minutes &amp; resolution management | Erfan Mohammadi"
+    },
+    {
       "url": "/en/projects/rangnama-paint-visualizer/",
       "status": 200,
       "title": "Rangnama: AI paint visualizer for buildings | Erfan Mohammadi"
@@ -321,6 +336,11 @@
       "url": "/en/projects/school-management/",
       "status": 200,
       "title": "Technical school management software | Erfan Mohammadi"
+    },
+    {
+      "url": "/en/projects/shivaa-gallery/",
+      "status": 200,
+      "title": "Shivaa Gallery: retail &amp; online commerce | Erfan Mohammadi"
     },
     {
       "url": "/en/projects/ticket-management-system/",
@@ -390,7 +410,7 @@
     {
       "url": "/fa/ai-lab/semantic-search/",
       "status": 200,
-      "title": "جست‌وجوی معنایی با بردارهای embedding | عرفان محمدی"
+      "title": "جست‌وجوی معنایی با امبدینگ | عرفان محمدی"
     },
     {
       "url": "/fa/ai-lab/vector-space/",
@@ -478,6 +498,11 @@
       "title": "رادار بازار — پلتفرم هوشمند پایش قیمت رقبا | عرفان محمدی"
     },
     {
+      "url": "/fa/projects/meeting-resolution-management/",
+      "status": 200,
+      "title": "نرم‌افزار مدیریت جلسات، صورت‌جلسه و مصوبات | عرفان محمدی"
+    },
+    {
       "url": "/fa/projects/rangnama-paint-visualizer/",
       "status": 200,
       "title": "رنگ‌نما — پیش‌نمایش هوشمند رنگ ساختمان با هوش مصنوعی | عرفان محمدی"
@@ -491,6 +516,11 @@
       "url": "/fa/projects/school-management/",
       "status": 200,
       "title": "نرم‌افزار مدیریت هنرستان | عرفان محمدی"
+    },
+    {
+      "url": "/fa/projects/shivaa-gallery/",
+      "status": 200,
+      "title": "شیوا گالری؛ فروشگاه آنلاین و مدیریت فروش حضوری | عرفان محمدی"
     },
     {
       "url": "/fa/projects/ticket-management-system/",

@@ -2,7 +2,9 @@
 
 2026-12-06 content update: professional three-language biography and corrected Alvan Paint Company/Houshiva current activity; localized focus; Persian hero typography/layout rewritten, motion toggle and duplicate stage selector removed while reduced-motion support remains; authored prose omits ending periods; internal résumé labels and rejected homepage/contact notes removed; consistent skill cards and single-project technology chart entries; interactive educational semantic-search fallback with handcrafted vectors and real cosine calculations; two new detailed projects (Shivaa Gallery with real public screenshots and owner-confirmed retail admin scope, meeting/resolution management with a labeled static concept photograph); 108 localized routes and all 51 legacy URLs pass static checks
 
-See docs/CONTENT_UPDATE_2026-12-06.md for content and image provenance; no admin screenshots or unknown technology stacks are invented; production publication verification follows the release
+See docs/CONTENT_UPDATE_2026-12-06.md for content and image provenance; no admin screenshots or unknown technology stacks are invented
+
+Published commit 2f789b2 successfully in GitHub Pages Actions run 47611757948; focused live browser checks passed in fa/en/de, including desktop/mobile Persian hero, corrected current company and focus, consistent skill cards, new AI chart entries, working educational semantic ranking and both new project covers; live SEO audit passed 108 HTML routes, all 51 legacy URLs, unique headings/titles, localized alternates, canonical/indexing, sitemap and real 404; Search Console is still not connected and no index/ranking improvement is claimed; local preview is running at http://127.0.0.1:5173
 
 2026-12-05, Asia/Tehran. Independent folder: D:/projects-new-erfan/ErfanMohammadi-New.
 
