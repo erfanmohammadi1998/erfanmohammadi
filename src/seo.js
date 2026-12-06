@@ -174,7 +174,7 @@ export function routeMeta(lang, rawPath = '') {
     const c = projectCopy(project, lang)
     title = `${c.title} | ${t.brand}`
     description = clip(c.lead)
-    image = project.illustration ? `${SITE}/og/home-${lang}.jpg` : `${SITE}/og/projects/${project.slug}.jpg`
+    image = project.illustration && !project.visualLabel ? `${SITE}/og/home-${lang}.jpg` : `${SITE}/og/projects/${project.slug}.jpg`
     type = 'article'
     graph.push({
       '@type': 'CreativeWork',

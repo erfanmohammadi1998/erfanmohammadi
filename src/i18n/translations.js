@@ -1,4 +1,5 @@
 import { resumeAdditions } from '../data/resume-evidence'
+import { biography } from './biography'
 import { contentPages } from '../data/content-pages'
 import { v2Copy } from './v2'
 // UI copy for fa / en / de. Content that belongs to a project, a job or a
@@ -650,11 +651,13 @@ for (const lang of supportedLangs) { const C = v2Copy(lang); translations[lang].
 for (const lang of supportedLangs) {
   const C = v2Copy(lang)
   translations[lang].about.lead = C.principle
-  translations[lang].about.story = [C.intro, C.aiBody, C.backendBody, C.databaseBody]
-  translations[lang].about.facts.focusValue = 'AI Engineering ? Backend ? Software'
+  translations[lang].about.story = biography[lang]
+  translations[lang].about.facts.focusValue = {fa:'مهندسی هوش مصنوعی، توسعه بک‌اند و پایگاه داده',en:'AI engineering, backend development & databases',de:'KI-Engineering, Backend-Entwicklung & Datenbanken'}[lang]
+  translations[lang].about.facts.nowValue = {fa:'شرکت رنگ الوان و هوشیوا',en:'Alvan Paint Company & Houshiva',de:'Alvan Paint Company & Houshiva'}[lang]
+  translations[lang].skills.subtitle = {fa:'مهارت‌های تخصصی در توسعه سامانه‌های هوشمند، نرم‌افزار سازمانی و مهندسی داده',en:'Technical expertise in AI systems, enterprise software and data engineering',de:'Fachkenntnisse in KI-Systemen, Unternehmenssoftware und Daten-Engineering'}[lang]
+  translations[lang].skills.usageBody = {fa:'فناوری‌های به‌کاررفته در پروژه‌های پورتفولیو و تعداد پروژه‌های مرتبط با هر فناوری',en:'Technologies used across the portfolio and the number of related projects',de:'Technologien im Portfolio und die Anzahl der zugehörigen Projekte'}[lang]
+  translations[lang].contact.sendNote = ''
   translations[lang].resume.profileText = C.intro + ' ' + C.aiBody + ' ' + C.backendBody
 }
 
 for (const lang of supportedLangs) for (const [page, content] of Object.entries(contentPages)) translations[lang].nav[page] = content.title[lang]
-
-for (const lang of supportedLangs) translations[lang].about.story.push(...resumeAdditions.story.map(item => item[lang]))

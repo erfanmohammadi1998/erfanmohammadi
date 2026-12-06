@@ -35,7 +35,7 @@ assert(entry&&fs.statSync(path.join('dist',entry)).size<450000,'Initial JS entry
 assert(fs.readFileSync('dist/index.html','utf8').includes('url=/en/'),'Root entry must open English')
 assert(fs.readFileSync('dist/en/projects/avana-language-academy/index.html','utf8').includes('14-day'))
 assert(fs.readFileSync('dist/en/projects/ai-assistant/index.html','utf8').includes('pgvector'))
-assert(fa.includes('ششکل') && fa.includes('عرفان محمدی'))
+assert(fa.includes('عرفان محمدی') && !fa.includes('space-alias'))
 assert(fs.readFileSync('dist/404.html','utf8').includes('noindex'))
 assert(!fs.readFileSync('dist/sitemap.xml','utf8').includes('<lastmod>'), 'Do not invent modification dates')
 assert.equal(chunkText('',5,1).length,0)

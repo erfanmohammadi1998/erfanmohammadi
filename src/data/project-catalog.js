@@ -1,8 +1,10 @@
 import { newProjects } from './projects.v2'
+import { portfolioAdditions } from './portfolio-additions-meta'
 export const categories = ['all', 'website', 'software', 'management-system', 'dashboard']
 const img = (name) => `/portfolio/${name}.webp`
 
 export const projects = [
+  ...portfolioAdditions,
   ...newProjects,
   {
     slug: 'avana-language-academy',

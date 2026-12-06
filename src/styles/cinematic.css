@@ -16,6 +16,7 @@
 .space-hero { overflow:clip }
 .space-hero-grid { gap:clamp(35px,5vw,85px); padding-top:12px }
 .space-visual { position:relative; isolation:isolate }
+.space-hero-grid>.space-visual { height:auto; width:100%; min-width:0 }
 .space-visual:before { content:''; position:absolute; inset:12% -12% 18%; border-radius:50%; background:radial-gradient(ellipse,rgba(68,164,132,.12),transparent 65%); pointer-events:none; z-index:-1 }
 .system-concept { padding:0!important }
 .scene-controls { gap:9px; align-items:center; padding:0 0 16px; border-bottom-color:var(--line-2) }
@@ -88,3 +89,35 @@ html[lang=fa] .system-inspector p { font-size:.85rem; line-height:2 }
   [data-cinematic].is-revealed,.pcard-cover img,.floating-module,.system-inspector a>span { transition:none!important }
   .pcard:hover .pcard-cover img { transform:none;filter:none }
 }
+
+/* Persian typography: readable supporting copy and deliberate title lines */
+html[lang=fa] .space-copy { padding-block:24px 40px }
+html[lang=fa] .space-copy h1 { font-size:clamp(2rem,2.7vw,3rem); line-height:1.75; letter-spacing:0; font-weight:750; text-wrap:balance }
+html[lang=fa] .space-copy h1>span,html[lang=fa] .space-copy h1>em { display:block; margin:0 }
+html[lang=fa] .space-copy h1>em { margin-top:4px }
+html[lang=fa] .space-kicker { font-size:.88rem; margin-bottom:22px }
+html[lang=fa] .space-role { font-size:.97rem; line-height:1.9 }
+.personal-intro>a { flex-shrink:0 }
+.personal-intro>div { min-width:0; flex:1 }
+html[lang=fa] .space-intro { font-size:1.06rem; line-height:2.1; max-width:35em; margin-block:22px }
+html[lang=fa] .scene-controls button { font-size:.85rem; line-height:1.8 }
+html[lang=fa] .floating-module strong { font-size:.85rem; line-height:1.7 }
+html[lang=fa] .system-inspector p { font-size:.96rem; line-height:2 }
+html[lang=fa] .system-inspector a { font-size:.88rem }
+html[lang=fa] .about-facts dd { line-height:1.9; overflow-wrap:anywhere }
+.skill-head { min-height:64px; align-items:center }
+.skill-head h2 { line-height:1.7; margin:0 }
+.skill-head .bento-icon { flex-shrink:0 }
+.semantic-lesson { display:grid; gap:22px; line-height:1.9 }
+.semantic-lesson fieldset { border:0; padding:0; min-width:0 }
+.semantic-lesson legend { margin-bottom:12px; font-weight:700 }
+.semantic-lesson button[aria-pressed=true] { border-color:var(--accent); background:var(--accent-soft); color:var(--text) }
+.semantic-steps { list-style:none; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px }
+.semantic-steps li { padding:16px; border:1px solid var(--line); border-radius:12px; display:grid; gap:10px; align-content:start }
+.semantic-steps li>span { color:var(--accent-text) }
+.semantic-steps code { font-size:.8rem; overflow-wrap:anywhere }
+.semantic-ranking li>div { display:flex; gap:16px; align-items:center; margin-top:12px }
+.semantic-ranking meter { flex:1; width:100%; accent-color:var(--accent) }
+.semantic-ranking output { font-variant-numeric:tabular-nums; direction:ltr }
+@media(max-width:900px) { html[lang=fa] .space-copy h1 { font-size:clamp(1.8rem,5vw,2.8rem) } }
+@media(max-width:540px) { html[lang=fa] .space-copy h1 { font-size:clamp(1.65rem,6.2vw,2.1rem); line-height:1.8 } html[lang=fa] .space-role { font-size:.85rem; line-height:1.9 } html[lang=fa] .space-intro { font-size:1rem } html[lang=fa] .floating-module strong { font-size:.76rem } .semantic-steps { grid-template-columns:repeat(2,minmax(0,1fr)) } }

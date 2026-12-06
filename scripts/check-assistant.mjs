@@ -1,6 +1,7 @@
 import { chromium, expect } from '@playwright/test'
 import assert from 'node:assert/strict'
 
+const base=process.env.BROWSER_BASE_URL||'http://127.0.0.1:4173'
 const browser = await chromium.launch({executablePath:process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true})
 try {
   const context = await browser.newContext(), page = await context.newPage()
@@ -22,7 +23,7 @@ try {
     assert(!body.messages.some(m=>/Answer in English\./.test(m.content)),'UI locale must not force answer language')
     return route.fulfill({status:200,contentType:'text/event-stream',body:'data: {"choices":[{"delta":{"content":"شماره تماس عمومی عرفان: +989377747217 [1]"}}]}\n\ndata: [DONE]\n\n'})
   })
-  await page.goto('http://127.0.0.1:4173/en/ai-lab/')
+  await page.goto(`${base}/en/ai-lab/`)
   await expect(page.locator('.transcript-notice')).toBeVisible()
   const question='شماره تماس عرفان رو بده'
   await page.locator('.query-field textarea').fill(question)
@@ -43,7 +44,7 @@ try {
   await expect.poll(()=>emails.length).toBe(2)
   assert.notEqual(emails[0]['شناسه گفتگو / Conversation ID'],emails[1]['شناسه گفتگو / Conversation ID'])
   await expect(page.locator('.request-status')).toHaveClass(/state-complete/)
-  await page.goto('http://127.0.0.1:4173/fa/ai-lab/prompt-lab/')
+  await page.goto(`${base}/fa/ai-lab/prompt-lab/`)
   await page.locator('.lab-workspace textarea').first().fill('ایمیل و شماره تماس عرفان را بده')
   await page.locator('.experiment-actions .btn-accent').click()
   await expect.poll(()=>emails.length).toBe(3)

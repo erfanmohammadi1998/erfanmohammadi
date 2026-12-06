@@ -16,7 +16,7 @@ const strings={
   semanticAction:l('Search by meaning','جست‌وجو بر اساس معنا','Nach Bedeutung suchen'),
   modelReady:l('Live model connection','اتصال به مدل واقعی','Verbindung zum echten Modell'),
   modelOffline:l('Local experience','تجربه محلی','Lokales Experiment'),
-  unavailable:l('The model connection is unavailable in this preview. You can still explore local sources and the visual experiments.','اتصال مدل در این پیش‌نمایش فعال نیست. همچنان می‌توانید منابع محلی و آزمایش‌های تصویری را بررسی کنید.','Die Modellverbindung ist in dieser Vorschau nicht aktiv. Lokale Quellen und visuelle Experimente bleiben verfügbar.'),
+  unavailable:l('The model connection is currently unavailable; local sources and interactive experiments remain available','اتصال مدل در حال حاضر در دسترس نیست؛ می‌توانید منابع محلی و آزمایش‌های تعاملی را بررسی کنید','Die Modellverbindung ist derzeit nicht verfügbar; lokale Quellen und interaktive Experimente bleiben zugänglich'),
   semanticUnavailable:l('Meaning-based search needs an embedding service, which is not enabled in this preview. The vector experiment demonstrates the similarity calculation locally.','جست‌وجوی معنایی به سرویس امبدینگ نیاز دارد که در این پیش‌نمایش فعال نیست. آزمایش بردار، محاسبه شباهت را به‌صورت محلی نشان می‌دهد.','Die semantische Suche benötigt einen Embedding-Dienst, der hier nicht aktiviert ist. Das Vektorexperiment zeigt die Ähnlichkeitsberechnung lokal.'),
   requestProblem:l('The AI service could not complete this request. Your sources are still available below. Please try again later.','سرویس AI نتوانست این درخواست را تکمیل کند. منابع بازیابی‌شده همچنان در پایین در دسترس‌اند. کمی بعد دوباره امتحان کنید.','Der KI-Dienst konnte diese Anfrage nicht abschließen. Abgerufene Quellen bleiben unten verfügbar. Bitte später erneut versuchen.'),
   experimentControls:l('Adjust the experiment','تنظیم آزمایش','Experiment anpassen'),
@@ -59,7 +59,7 @@ const descriptions={
   agent:l('Follow a controlled workflow that looks up public portfolio information.','اجرای یک جریان کنترل‌شده برای جست‌وجوی اطلاعات عمومی پورتفولیو را ببینید.','Verfolgen Sie einen kontrollierten Ablauf zur Suche in öffentlichen Portfoliodaten.'),
   vector:l('Compare directions in a small sample vector space and inspect the actual calculation.','جهت‌ها را در فضای برداری نمونه مقایسه کنید و محاسبه واقعی را ببینید.','Vergleichen Sie Richtungen in einem kleinen Beispielvektorraum und prüfen Sie die Berechnung.'),
   neural:l('Select a layer to understand the role of inputs, connections and outputs.','یک لایه را انتخاب کنید تا نقش ورودی، اتصال‌ها و خروجی را بشناسید.','Wählen Sie eine Schicht, um Eingaben, Verbindungen und Ausgaben zu verstehen.'),
-  semantic:l('Find related portfolio information using model-produced embeddings.','اطلاعات مرتبط پورتفولیو را با امبدینگ واقعی مدل پیدا کنید.','Finden Sie verwandte Portfolioinformationen mit echten Modell-Embeddings.'),
+  semantic:l('Explore text embeddings and compare passages by vector similarity','نمایش عددی متن و رتبه‌بندی اطلاعات با شباهت بردارها را تجربه کنید','Text-Embeddings entdecken und Passagen anhand der Vektorähnlichkeit vergleichen'),
   prompt:l('See how explicit instructions change the shape of an answer.','ببینید دستور روشن چگونه شکل پاسخ را تغییر می‌دهد.','Erkunden Sie, wie klare Anweisungen die Antwortform verändern.'),
 }
 const examples={
@@ -70,5 +70,6 @@ const examples={
   prompt:[l('Explain RAG to a product manager in three short points.','RAG را در سه نکته کوتاه برای مدیر محصول توضیح بده.','Erkläre RAG einem Produktmanager in drei kurzen Punkten.')],
 }
 export function experienceCopy(lang) {
-  return { ...Object.fromEntries(Object.entries(strings).map(([k,v])=>[k,v[lang]])), descriptions:Object.fromEntries(Object.entries(descriptions).map(([k,v])=>[k,v[lang]])), examples:Object.fromEntries(Object.entries(examples).map(([k,v])=>[k,v.map(x=>x[lang])])) }
+  return editorial({ ...Object.fromEntries(Object.entries(strings).map(([k,v])=>[k,v[lang]])), descriptions:Object.fromEntries(Object.entries(descriptions).map(([k,v])=>[k,v[lang]])), examples:Object.fromEntries(Object.entries(examples).map(([k,v])=>[k,v.map(x=>x[lang])])) })
 }
+import { editorial } from './editorial'

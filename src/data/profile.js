@@ -6,7 +6,7 @@ export const profile = {
   initials: 'EM',
 
   name: { fa: 'عرفان محمدی', en: 'Erfan Mohammadi', de: 'Erfan Mohammadi' },
-  alternateNames: ['Erfan Mohammadi', 'عرفان محمدی', 'عرفان محمدی ششکل', 'ششکل'],
+  alternateNames: ['Erfan Mohammadi', '\u0639\u0631\u0641\u0627\u0646 \u0645\u062d\u0645\u062f\u06cc'],
   role: {
     fa: 'مهندس هوش مصنوعی | توسعه‌دهنده بک‌اند و نرم‌افزار',
     en: 'AI Engineer | Backend & Software Developer',

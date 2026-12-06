@@ -1,4 +1,3 @@
-import { useV2 } from '../i18n/useV2'
 import { useLanguage } from '../i18n/LanguageContext'
 import { skillGroups } from '../data/resume'
 import { projects } from '../data/project-catalog'
@@ -14,15 +13,13 @@ const groupIcon = { backend: 'server', database: 'database', frontend: 'browser'
 // How often each technology appears across the portfolio projects.
 function techUsage() {
   const counts = {}
-  for (const p of projects) for (const x of p.tech) counts[x] = (counts[x] || 0) + 1
+  for (const p of projects) for (const x of new Set(p.tech)) counts[x] = (counts[x] || 0) + 1
   return Object.entries(counts)
-    .filter(([, n]) => n > 1)
     .sort((a, b) => b[1] - a[1])
 }
 
 export default function Skills() {
   const { t, tx, num } = useLanguage()
-  const C = useV2()
   const usage = techUsage()
   const max = usage[0]?.[1] || 1
   const [chartRef, chartIn] = useInView({ threshold: 0.2 })
@@ -40,8 +37,7 @@ export default function Skills() {
       </PageHeader>
 
       <section className="container skills">
-        <article className="skill-card"><h2>{C.aiTitle}</h2><p>{C.aiBody}</p><ul>{['LLMs', 'RAG', 'Ollama', 'Embeddings', 'Semantic Search', 'Tool Calling', 'Context Engineering'].map(name => <li key={name}><span dir="ltr">{name}</span></li>)}</ul></article>
-        {resumeAdditions.skillGroups.map(group=><article className="skill-card" key={group.title.en}><span className="section-label">{tx(resumeAdditions.evidenceLabel)}</span><h2>{tx(group.title)}</h2><ul>{group.items.map(name=><li key={name}><span dir="ltr">{name}</span></li>)}</ul></article>)}
+        {resumeAdditions.skillGroups.map((group,i)=><Reveal className="skill-card" key={group.title.en} delay={i*90}><div className="skill-head"><span className="bento-icon"><Icon name={['spark','database','layers'][i]} size={22}/></span><h2>{tx(group.title)}</h2></div><ul>{group.items.map(name=><li key={name}><span dir="ltr">{name}</span></li>)}</ul></Reveal>)}
         {skillGroups.map((g, i) => (
           <Reveal key={g.key} className="skill-card" delay={(i % 3) * 90} data-spot>
             <div className="skill-head">

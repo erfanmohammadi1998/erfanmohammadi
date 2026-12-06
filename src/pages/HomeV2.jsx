@@ -17,7 +17,6 @@ export default function HomeV2() {
       <h1><span>{C.headline}</span><em>{C.headline2}</em></h1><p className="space-intro">{C.intro}</p>
       <div className="space-actions"><Link className="btn btn-accent" to={to('projects')}>{C.explore}</Link><Link className="btn btn-ghost" to={to('ai-lab')}>{C.enter}</Link></div>
       <a className="space-download" href={lang==='de'?profile.cv.de:profile.cv.en} download>{C.resume}</a>
-      {lang==='fa'&&<p className="space-alias">عرفان محمدی، برنامه‌نویس و مهندس هوش مصنوعی؛ با نام «ششکل» هم شناخته می‌شوم.</p>}
     </div><div className="space-visual"><SystemConcept/></div></div>
       <div className="container space-foot"><span>AI ENGINEERING / SOFTWARE / SYSTEMS</span><span>TEHRAN · IRAN</span></div>
     </section>

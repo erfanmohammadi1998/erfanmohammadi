@@ -1,3 +1,4 @@
+import { editorial } from '../i18n/editorial'
 import { labKey, labPath, labLessons } from '../data/lab-pages'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
@@ -14,6 +15,7 @@ import { answerSources, assistantInstructions, documentInstructions } from '../f
 import { sendTranscript, transcriptEnabled, questionLanguage } from '../features/ai/transcript'
 import Universe from '../scenes/Universe'
 import Icon from '../components/Icon'
+import SemanticLesson from '../components/SemanticLesson'
 
 const experiments = ['ask', 'rag', 'agent', 'vector', 'neural', 'semantic', 'prompt']
 const icons = { ask:'spark', rag:'layers', agent:'server', vector:'chart', neural:'layers', semantic:'database', prompt:'browser' }
@@ -24,12 +26,12 @@ export default function EngineeringLab() {
   const [params] = useSearchParams(), { labExperiment } = useParams(), navigate = useNavigate()
   const legacyTab = experiments.includes(params.get('experiment')) ? params.get('experiment') : null
   const tab = labKey(labExperiment) || legacyTab || 'ask'
-  const lesson = labLessons[tab]?.[lang]
+  const lesson = editorial(labLessons[tab]?.[lang])
   const knowledge = useMemo(() => knowledgeFor(lang), [lang])
   const [query, setQuery] = useState(''), [matches, setMatches] = useState(null)
   const [document, setDocument] = useState(''), [chunks, setChunks] = useState([])
   const [selected, setSelected] = useState(0), [prompt, setPrompt] = useState('')
-  const [system, setSystem] = useState('Explain the topic clearly and accurately. Use short paragraphs. State uncertainty instead of guessing.')
+  const [system, setSystem] = useState('Explain the topic clearly and accurately; use short paragraphs and state uncertainty instead of guessing')
   const [maxTokens, setMaxTokens] = useState(1024), [temperature, setTemperature] = useState('')
   const [output, setOutput] = useState(''), [status, setStatus] = useState('idle')
   const [error, setError] = useState(''), [monitor, setMonitor] = useState(null)
@@ -107,10 +109,11 @@ export default function EngineeringLab() {
     } finally { clearTimeout(timer); active.current = false }
   }
 
-  const controls = ['ask','rag','agent','semantic','prompt'].includes(tab)
+  const semanticLesson = tab === 'semantic' && !embeddingsAvailable
+  const controls = ['ask','rag','agent','semantic','prompt'].includes(tab) && !semanticLesson
   const disabled = busy || (tab === 'prompt' ? !prompt.trim() || !chatAvailable : !query.trim()) || (tab === 'rag' && !chunks.length) || (tab === 'semantic' && !embeddingsAvailable)
   const action = tab === 'prompt' ? E.promptAction : tab === 'agent' ? E.workflowAction : tab === 'semantic' ? E.semanticAction : live ? E.askAction : E.localAction
-  const mode = ['vector','neural'].includes(tab) ? 'simulation' : live ? 'api' : 'local'
+  const mode = ['vector','neural'].includes(tab) || semanticLesson ? 'simulation' : live ? 'api' : 'local'
 
   if (labExperiment && !labKey(labExperiment)) return <Navigate to={to('ai-lab')} replace />
   if (!labExperiment && legacyTab && legacyTab !== 'ask') return <Navigate to={to(labPath(legacyTab))} replace />
@@ -122,7 +125,7 @@ export default function EngineeringLab() {
       </nav>
       <div className="lab-workspace" data-mode={mode}>
         <div className="experiment-header"><div><span className={`mode-label mode-${mode}`}>{C[mode]}</span><h2>{C[tab]}</h2></div><p>{E.descriptions[tab]}</p></div>
-        {E.examples[tab] && <div className="example-questions"><span>{E.tryExample}</span>{E.examples[tab].map(value => <button type="button" key={value} disabled={busy} onClick={() => useExample(value)}>{value}</button>)}</div>}
+        {!semanticLesson && E.examples[tab] && <div className="example-questions"><span>{E.tryExample}</span>{E.examples[tab].map(value => <button type="button" key={value} disabled={busy} onClick={() => useExample(value)}>{value}</button>)}</div>}
 
         {tab === 'rag' && <div className="document-workbench">
           <label className="field-label" id="rag-document">{C.document}<textarea maxLength={20000} rows={6} disabled={busy} value={document} onChange={event => { setDocument(event.target.value); setChunks([]); clearResult() }}/></label>
@@ -131,8 +134,8 @@ export default function EngineeringLab() {
           <div className="execution-flow" aria-label={C.pipeline}>{[C.document, C.chunks, E.sourceStep, E.contextStep, E.answerStep].map((label,i) => <span key={i} data-complete={i === 0 || (i === 1 && chunks.length > 0) || (i === 2 && matches !== null) || (i === 3 && matches?.length > 0 && (busy || monitor?.mode === 'api')) || (i === 4 && Boolean(output))}>{label}</span>)}</div>
         </div>}
 
-        {['ask','rag','agent','semantic'].includes(tab) && <label className="field-label query-field">{C.query}<textarea maxLength={1500} rows={3} disabled={busy} placeholder={C.questionHint} value={query} onChange={event => { setQuery(event.target.value); clearResult() }}/></label>}
-        {tab === 'semantic' && !embeddingsAvailable && <div className="availability-note"><p>{E.semanticUnavailable}</p><button className="link-underline" onClick={() => selectExperiment('vector')}>{C.vector}</button></div>}
+        {!semanticLesson && ['ask','rag','agent','semantic'].includes(tab) && <label className="field-label query-field">{C.query}<textarea maxLength={1500} rows={3} disabled={busy} placeholder={C.questionHint} value={query} onChange={event => { setQuery(event.target.value); clearResult() }}/></label>}
+        {semanticLesson && <SemanticLesson/>}
         {tab === 'prompt' && <>
           <label className="field-label">{C.userPrompt}<textarea rows={5} maxLength={6000} disabled={busy} placeholder={E.promptHint} value={prompt} onChange={event => { setPrompt(event.target.value); clearResult() }}/></label>
           <details className="experiment-details"><summary>{E.experimentControls}</summary><label className="field-label">{C.system}<textarea rows={4} disabled={busy} maxLength={2500} value={system} onChange={e => setSystem(e.target.value)}/></label><div className="prompt-controls"><label className="field-label">{C.maxTokens}<input disabled={busy} type="number" min="64" max={ownerAI.maxTokens} value={maxTokens} onChange={e => setMaxTokens(Number(e.target.value))}/></label><label className="field-label">{C.temperature}<input disabled={busy} type="number" min="0" max="2" step="0.1" value={temperature} onChange={e => setTemperature(e.target.value)}/></label></div></details>

@@ -68,7 +68,12 @@ try{
   if(owner){await page.getByRole('button',{name:'Try this prompt',exact:true}).click();await page.getByText('Controlled test response [1]',{exact:true}).waitFor()}
   else assert(await page.getByRole('button',{name:'Try this prompt',exact:true}).isDisabled())
   await page.screenshot({path:'docs/screenshots/v2-ai-lab-en.png',fullPage:true,animations:'disabled'})
-  await page.getByRole('link',{name:'Semantic search',exact:true}).click();assert(await page.getByRole('button',{name:'Search by meaning',exact:true}).isDisabled())
+  await page.getByRole('link',{name:'Semantic search',exact:true}).click()
+  await page.locator('.semantic-lesson').waitFor()
+  assert((await page.locator('.semantic-ranking li').first().innerText()).includes('Knowledge assistant'))
+  await page.getByRole('button',{name:'How can we manage products and a store?',exact:true}).click()
+  assert((await page.locator('.semantic-ranking li').first().innerText()).includes('Store:'))
+  assert.equal(await page.getByRole('button',{name:'Search by meaning',exact:true}).count(),0)
   for(const lang of ['en','fa','de'])for(const route of ['ai-engineering','services','engineering','insights','insights/retrieval-and-generation']){
     await page.goto(`${base}/${lang}/${route}/`);assert((await page.locator('h1').innerText()).trim());assert(!(await page.locator('main').innerText()).includes('???'))
   }

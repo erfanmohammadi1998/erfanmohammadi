@@ -63,7 +63,7 @@ export default function Footer() {
         <div className="footer-giant" aria-hidden="true">{t('brand')}</div>
 
         <div className="footer-bottom">
-          <span>© {year} {t('brand')}. {t('footer.rights')}</span>
+          <span>© {year} {t('brand')} — {t('footer.rights')}</span>
           <button type="button" className="to-top" onClick={() => scrollToTop(false)}>
             {t('footer.top')} <Icon name="arrowUp" size={16} />
           </button>

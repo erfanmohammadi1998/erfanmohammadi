@@ -1,3 +1,4 @@
+import { caseEditorial } from './case-editorial'
 const l=(en,fa,de)=>({en,fa,de})
 const cases={
   'ai-assistant':{
@@ -46,4 +47,5 @@ const cases={
     result:l('An ongoing automation project with a defined product direction. The case study documents its intended workflow and integration boundaries without presenting unverified features as completed functionality.','پروژه اتوماسیون در حال توسعه با جهت محصول مشخص. مطالعه موردی، جریان هدف و مرز اتصال‌ها را مستند می‌کند و قابلیت تأییدنشده را تکمیل‌شده نشان نمی‌دهد.','Ein laufendes Automatisierungsprojekt mit definierter Produktrichtung. Der Fall dokumentiert Zielablauf und Integrationsgrenzen, ohne ungeprüfte Funktionen als fertig darzustellen.'),
   },
 }
+for (const [slug, fields] of Object.entries(caseEditorial)) Object.assign(cases[slug],fields)
 export const caseDepth=Object.fromEntries(['en','fa','de'].map(lang=>[lang,Object.fromEntries(Object.entries(cases).map(([slug,fields])=>[slug,Object.fromEntries(Object.entries(fields).map(([key,value])=>[key,typeof value==='string'?value:Array.isArray(value)?value.map(item=>item[lang]):value[lang]]))]))]))

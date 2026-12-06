@@ -59,7 +59,7 @@ export default function Resume() {
                   <span className="cv-org">{tx(job.org)}{job.note ? ` · ${tx(job.note)}` : ''}</span>
                   <ul>
                     {job.bullets[lang].map((b, i) => (
-                      <li key={i}>{b}</li>
+                      <li key={i}>{tx(b)}</li>
                     ))}
                   </ul>
                   {job.tech && <p className="cv-tech" dir="ltr">{job.tech.join(', ')}</p>}

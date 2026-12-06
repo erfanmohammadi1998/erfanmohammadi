@@ -1,3 +1,4 @@
+import { prose } from './editorial'
 const text = {
   contribution: ['My contribution', 'نقش من در پروژه', 'Mein Beitrag'],
   plannedApproach: ['Implementation roadmap', 'برنامه پیاده‌سازی', 'Implementierungsplan'],
@@ -16,13 +17,13 @@ const text = {
   read: ['Read the engineering note', 'خواندن یادداشت مهندسی', 'Engineering-Notiz lesen'],
   failed: ['Failed', 'ناموفق', 'Fehlgeschlagen'],
   pipeline: ['Document → chunks → lexical retrieval → context → optional LLM → sources', 'سند ← قطعه‌بندی ← بازیابی واژگانی ← زمینه ← مدل اختیاری ← منابع', 'Dokument → Abschnitte → lexikalisches Retrieval → Kontext → optionales LLM → Quellen'],
-  seoHome: ['Erfan Mohammadi: AI engineering, RAG, language models, Python and Django backend development, enterprise software and real project case studies.', 'عرفان محمدی، برنامه‌نویس و مهندس هوش مصنوعی با نام ششکل؛ پروژه‌های RAG، مدل‌های زبانی، پایتون، جنگو، بک‌اند و نرم‌افزار سازمانی.', 'Erfan Mohammadi: KI-Engineering, RAG, Sprachmodelle, Backend-Entwicklung mit Python und Django sowie Unternehmenssoftware.'],
+  seoHome: ['Erfan Mohammadi: AI engineering, RAG, language models, Python and Django backend development, enterprise software and real project case studies', 'عرفان محمدی، مهندس هوش مصنوعی و توسعه‌دهنده بک‌اند؛ پروژه‌های RAG، مدل‌های زبانی، پایتون، جنگو، مهندسی داده و نرم‌افزار سازمانی', 'Erfan Mohammadi: KI-Engineering, RAG, Sprachmodelle, Backend-Entwicklung mit Python und Django sowie Unternehmenssoftware'],
   lab: ['AI Lab', 'آزمایشگاه AI', 'KI-Labor'],
   architecture: ['Architecture', 'معماری', 'Architektur'],
   eyebrow: ['INDEPENDENT ENGINEERING · PRACTICAL AI', 'مهندسی نرم‌افزار · هوش مصنوعی کاربردی', 'SOFTWARE ENGINEERING · PRAKTISCHE KI'],
-  headline: ['Intelligent systems.', 'هوش مصنوعی کاربردی', 'Intelligente Systeme.'],
-  headline2: ['Built for the real world.', 'نرم‌افزار قابل اتکا', 'Für die Praxis entwickelt.'],
-  intro: ['I connect language models, data and reliable software to turn complex requirements into useful products.', 'مدل‌های زبانی، داده و نرم‌افزار قابل اتکا را کنار هم قرار می‌دهم تا نیازهای پیچیده به محصولی کاربردی تبدیل شوند.', 'Ich verbinde Sprachmodelle, Daten und zuverlässige Software, um komplexe Anforderungen in nützliche Produkte umzusetzen.'],
+  headline: ['Intelligent systems', 'از ایده تا سیستم هوشمند', 'Intelligente Systeme'],
+  headline2: ['Built for the real world', 'مهندسی برای دنیای واقعی', 'Für die Praxis entwickelt'],
+  intro: ['I build AI-powered products and backend systems, connecting language models, data and business processes through maintainable software', 'محصولات هوشمند و زیرساخت‌های نرم‌افزاری می‌سازم؛ با ترکیب مدل‌های زبانی، مهندسی داده و توسعه بک‌اند، برای نیازهای واقعی کسب‌وکار', 'Ich entwickle KI-gestützte Produkte und Backend-Systeme und verbinde Sprachmodelle, Daten und Geschäftsprozesse durch wartbare Software'],
   explore: ['Explore my work', 'دیدن پروژه‌ها', 'Projekte entdecken'],
   enter: ['Explore the AI Lab', 'ورود به آزمایشگاه AI', 'KI-Labor entdecken'],
   resume: ['Download résumé', 'دانلود رزومه', 'Lebenslauf herunterladen'],
@@ -93,5 +94,5 @@ const text = {
   development: ['In development', 'در حال توسعه', 'In Entwicklung'],
   planning: ['Planning & development', 'برنامه‌ریزی و توسعه', 'Planung & Entwicklung'],
 }
-export const v2Copy = lang => Object.fromEntries(Object.entries(text).map(([k, v]) => [k, v[lang === 'fa' ? 1 : lang === 'de' ? 2 : 0]]))
+export const v2Copy = lang => Object.fromEntries(Object.entries(text).map(([k, v]) => [k, prose(v[lang === 'fa' ? 1 : lang === 'de' ? 2 : 0])]))
 

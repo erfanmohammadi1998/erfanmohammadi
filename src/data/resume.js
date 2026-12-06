@@ -7,7 +7,7 @@ import { projects } from './project-catalog'
 export const stats = [
   { value: 5, suffix: '+', label: { fa: 'سال سابقه‌ی کار حرفه‌ای', en: 'years of professional work', de: 'Jahre Berufserfahrung' } },
   { value: 15, suffix: '+', label: { fa: 'ماژول ERP طراحی و پیاده‌سازی‌شده', en: 'ERP modules delivered', de: 'umgesetzte ERP-Module' } },
-  { value: projects.length, suffix: '', label: { fa: 'پروژه‌ی تحویل‌شده', en: 'shipped projects', de: 'ausgelieferte Projekte' } },
+  { value: projects.length, suffix: '', label: { fa: 'پروژه در پورتفولیو', en: 'portfolio projects', de: 'Portfolio-Projekte' } },
   { value: 420, suffix: '', label: { fa: 'ساعت دوره‌ی تخصصی', en: 'hours of training', de: 'Stunden Weiterbildung' } },
 ]
 
@@ -167,8 +167,8 @@ export const education = [
     },
     note: {
       fa: 'هم‌زمان با کار، در حال تحصیل',
-      en: 'Part-time alongside work, expected 2028',
-      de: 'Berufsbegleitend, Abschluss voraussichtlich 2028',
+      en: 'In progress alongside professional work',
+      de: 'Berufsbegleitend, laufendes Studium',
     },
   },
   {

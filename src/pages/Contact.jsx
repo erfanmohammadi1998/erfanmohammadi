@@ -92,7 +92,6 @@ export default function Contact() {
                   {C.send} <Icon name="send" size={18} className="flip-rtl" />
                 </button>
               </Magnetic>
-              <p>{C.sendNote}</p>
             </div>
           </form>
         </Reveal>

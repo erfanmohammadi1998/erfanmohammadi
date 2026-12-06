@@ -75,7 +75,7 @@ export default function About() {
                 </p>
                 <ul>
                   {job.bullets[lang].map((b, j) => (
-                    <li key={j}>{b}</li>
+                    <li key={j}>{tx(b)}</li>
                   ))}
                 </ul>
                 {job.tech && (

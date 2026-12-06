@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { useLanguage } from '../i18n/LanguageContext'
 import { experienceCopy } from '../i18n/experience'
+import { editorial } from '../i18n/editorial'
 const messages={
   en:{title:'Build a small system',hint:'Drag on the canvas to create a block. Move its title, resize its corner, and edit its label.',local:'A local architecture sketch. No model or service is executed.',undo:'Undo',reset:'Reset',save:'Export design',edit:'Selected block label',resize:'Resize block',help:'Arrow keys move a focused block; Shift + arrows resize it.',pause:'Pause motion',play:'Play motion'},
   fa:{title:'یک سیستم کوچک بساز',hint:'روی بوم بکش تا بلوک ساخته شود. از عنوان جابه‌جایش کن، گوشه‌اش را برای تغییر اندازه بکش و متنش را ویرایش کن.',local:'طرح معماری محلی است؛ هیچ مدل یا سرویسی اجرا نمی‌شود.',undo:'برگشت',reset:'شروع دوباره',save:'خروجی طرح',edit:'متن بلوک انتخاب‌شده',resize:'تغییر اندازه بلوک',help:'کلیدهای جهت، بلوک انتخاب‌شده را جابه‌جا می‌کنند؛ Shift همراه جهت، اندازه را تغییر می‌دهد.',pause:'توقف حرکت',play:'اجرای حرکت'},
@@ -8,7 +9,7 @@ const messages={
 }
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v))
 export default function SystemBuilder(){
-  const {lang}=useLanguage(), E=experienceCopy(lang), C=messages[lang]
+  const {lang}=useLanguage(), E=experienceCopy(lang), C=editorial(messages[lang])
   const kinds=[E.data,E.retrieval,E.model,E.product]
   const [nodes,setNodes]=useState([]),[selected,setSelected]=useState(null),[kind,setKind]=useState(0),[past,setPast]=useState([])
   const canvas=useRef(null),gesture=useRef(null),sequence=useRef(0)

@@ -16,7 +16,7 @@ import RollText from '../components/RollText'
 export default function ProjectDetail() {
   const { slug } = useParams()
   const C = useV2()
-  const { lang, t, to, num } = useLanguage()
+  const { lang, t, tx, to, num } = useLanguage()
   const project = getProject(slug)
   const c = project ? projectCopy(project, lang) : null
   const [open, setOpen] = useState(null)
@@ -56,10 +56,10 @@ export default function ProjectDetail() {
           )}
           {project.source && <a className="link-underline" href={project.source} target="_blank" rel="noreferrer">{C.sourcePage}</a>}
           <dl className="pd-facts">
-            <div>
+            {project.tech.length > 0 && <div>
               <dt>{t('project.stack')}</dt>
               <dd dir={project.tech.length ? 'ltr' : undefined}>{project.tech.length ? project.tech.slice(0, 3).join(' / ') : C.stackPending}</dd>
-            </div>
+            </div>}
             <div>
               <dt>{t('project.gallery')}</dt>
               <dd>{num(images.length)} {t('project.images')}</dd>
@@ -69,9 +69,9 @@ export default function ProjectDetail() {
       </header>
 
       <div className="container">
-        {project.illustration && <p className="project-status">{C.diagram}</p>}
+        {project.illustration && <p className="project-status">{project.visualLabel ? tx(project.visualLabel) : C.diagram}</p>}
         <button type="button" className="pd-cover fade-in-scale" style={{ animationDelay: '420ms' }} onClick={() => setOpen(0)} data-cursor="+">
-          <img src={project.cover} alt={project.illustration ? `${C.diagram}: ${c.title}` : c.title} fetchpriority="high" />
+          <img src={project.cover} alt={project.illustration ? `${project.visualLabel ? tx(project.visualLabel) : C.diagram}: ${c.title}` : c.title} fetchpriority="high" />
         </button>
 
         {project.gallery.length > 0 && (

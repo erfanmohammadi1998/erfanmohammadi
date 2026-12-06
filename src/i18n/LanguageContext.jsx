@@ -1,6 +1,7 @@
 import { createContext, useContext, useMemo } from 'react'
 import { useParams } from 'react-router-dom'
 import { translations, supportedLangs, defaultLang } from './translations'
+import { editorial } from './editorial'
 
 const LanguageContext = createContext(null)
 const faDigits = '۰۱۲۳۴۵۶۷۸۹'
@@ -15,13 +16,13 @@ export function LanguageProvider({ children }) {
     function t(path) {
       let node = dict
       for (const part of path.split('.')) node = node?.[part]
-      return node ?? path
+      return editorial(node ?? path)
     }
     // tx({ fa, en, de }) picks the localized value from a data object.
     function tx(obj) {
       if (obj == null) return ''
-      if (typeof obj === 'string' || typeof obj === 'number') return obj
-      return obj[lang] ?? obj.en ?? obj.fa ?? ''
+      if (typeof obj === 'string' || typeof obj === 'number') return editorial(obj)
+      return editorial(obj[lang] ?? obj.en ?? obj.fa ?? '')
     }
     // num(12) renders digits in the page's script.
     function num(n) {
