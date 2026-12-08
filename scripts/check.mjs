@@ -41,6 +41,14 @@ for(const lang of ['en','fa','de']) {
   const section=fs.readFileSync(`dist/${lang}/insights/index.html`,'utf8')
   assert(section.includes(`href="/${lang}/insights/rag-retrieval-evaluation/"`),`Unlinked RAG article: ${lang}`)
 }
+const faAbout=fs.readFileSync('dist/fa/about/index.html','utf8')
+const faContact=fs.readFileSync('dist/fa/contact/index.html','utf8')
+assert(/<a\b[^>]*href="https:\/\/houshiva\.ir\/services\/"[^>]*>خدمات طراحی سایت و نرم‌افزار هوشیوا<\/a>/.test(faAbout),'Missing descriptive Houshiva services link on Persian about page')
+assert(faContact.includes('href="https://houshiva.ir/contact/"') && faContact.includes('درخواست مشاوره از هوشیوا'),'Missing Persian Houshiva consultation link')
+for(const lang of ['en','de']){
+  const contact=fs.readFileSync(`dist/${lang}/contact/index.html`,'utf8')
+  assert(contact.includes('href="https://houshiva.ir"') && !contact.includes('href="https://houshiva.ir/contact/"'),`Unexpected Houshiva contact localization: ${lang}`)
+}
 const fa=fs.readFileSync('dist/fa/index.html','utf8')
 const responsive=JSON.parse(fs.readFileSync('src/data/responsive-images.json','utf8'))
 for(const image of Object.values(responsive)) {

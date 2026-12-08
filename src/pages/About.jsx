@@ -67,7 +67,10 @@ export default function About() {
                 <h3>{tx(job.role)}</h3>
                 <p className="timeline-org">
                   {job.link ? (
-                    <a href={job.link} target="_blank" rel="noreferrer" className="link-underline">{tx(job.org)}</a>
+                    <a href={lang === 'fa' && job.key === 'houshiva' ? 'https://houshiva.ir/services/' : job.link}
+                      target="_blank" rel="noreferrer" className="link-underline">
+                      {lang === 'fa' && job.key === 'houshiva' ? 'خدمات طراحی سایت و نرم‌افزار هوشیوا' : tx(job.org)}
+                    </a>
                   ) : (
                     tx(job.org)
                   )}

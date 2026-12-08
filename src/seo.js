@@ -30,7 +30,7 @@ const copy = {
     de: ['Über Erfan Mohammadi | Berufserfahrung & Ausbildung', 'Berufserfahrung, Ausbildung, Weiterbildung und Sprachen von Erfan Mohammadi, Python/Django-Backend-Entwickler und SQL-Server-Spezialist aus Teheran.'],
   },
   projects: {
-    fa: ['نمونه‌کارهای عرفان محمدی | نرم‌افزار سازمانی، داشبورد و وب‌سایت', 'نمونه‌کارهای عرفان محمدی: سامانه‌های مدیریتی، نرم‌افزار اختصاصی، داشبورد هوش تجاری و وب‌سایت، ساخته‌شده با Django، React، PostgreSQL و SQL Server.'],
+    fa: ['نمونه‌کار طراحی سایت و نرم‌افزار اختصاصی | عرفان محمدی', 'نمونه‌کارهای واقعی عرفان محمدی: طراحی سایت و فروشگاه اینترنتی، سامانه‌های مدیریتی، داشبورد و دستیار هوش مصنوعی. جزئیات ساخت و تصاویر پروژه‌ها را ببینید.'],
     en: ['Portfolio | Enterprise Software, Dashboards & Web Apps · Erfan Mohammadi', 'Selected projects by Erfan Mohammadi: management systems, custom software, BI dashboards and websites built with Django, React, PostgreSQL and SQL Server.'],
     de: ['Portfolio | Unternehmenssoftware, Dashboards & Web-Apps · Erfan Mohammadi', 'Ausgewählte Projekte von Erfan Mohammadi: Verwaltungssysteme, Individualsoftware, BI-Dashboards und Websites mit Django, React, PostgreSQL und SQL Server.'],
   },
