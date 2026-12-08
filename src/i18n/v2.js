@@ -17,7 +17,6 @@ const text = {
   read: ['Read the engineering note', 'خواندن یادداشت مهندسی', 'Engineering-Notiz lesen'],
   failed: ['Failed', 'ناموفق', 'Fehlgeschlagen'],
   pipeline: ['Document → chunks → lexical retrieval → context → optional LLM → sources', 'سند ← قطعه‌بندی ← بازیابی واژگانی ← زمینه ← مدل اختیاری ← منابع', 'Dokument → Abschnitte → lexikalisches Retrieval → Kontext → optionales LLM → Quellen'],
-  seoHome: ['Erfan Mohammadi: AI engineering, RAG, language models, Python and Django backend development, enterprise software and real project case studies', 'عرفان محمدی، مهندس هوش مصنوعی و توسعه‌دهنده بک‌اند؛ پروژه‌های RAG، مدل‌های زبانی، پایتون، جنگو، مهندسی داده و نرم‌افزار سازمانی', 'Erfan Mohammadi: KI-Engineering, RAG, Sprachmodelle, Backend-Entwicklung mit Python und Django sowie Unternehmenssoftware'],
   lab: ['AI Lab', 'آزمایشگاه AI', 'KI-Labor'],
   architecture: ['Architecture', 'معماری', 'Architektur'],
   eyebrow: ['INDEPENDENT ENGINEERING · PRACTICAL AI', 'مهندسی نرم‌افزار · هوش مصنوعی کاربردی', 'SOFTWARE ENGINEERING · PRAKTISCHE KI'],

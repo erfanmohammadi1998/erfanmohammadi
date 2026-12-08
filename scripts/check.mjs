@@ -6,16 +6,38 @@ import { allRoutes, routeMeta, chunkText, retrieve, cosine, complete, searchTool
 const root=process.cwd(), routes=allRoutes(), legacy=JSON.parse(fs.readFileSync('docs/legacy-routes.json','utf8'))
 const routeSet=new Set(routes.map(r=>`/${r.lang}/${r.path?r.path+'/':''}`))
 for(const url of legacy) assert(routeSet.has(url), `Lost legacy route: ${url}`)
+const seenTitles=new Set(), sitemap=fs.readFileSync('dist/sitemap.xml','utf8')
+const sitemapEntries=new Map([...sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>([\s\S]*?)<\/url>/g)].map(([,url,block])=>[url,block]))
+assert.equal(sitemapEntries.size,routes.length,'Sitemap URLs must match the generated routes')
 for(const {lang,path:p} of routes){
-  const file=path.join(root,'dist',lang,p,'index.html'), html=fs.readFileSync(file,'utf8')
+  const file=path.join(root,'dist',lang,p,'index.html'), html=fs.readFileSync(file,'utf8'), meta=routeMeta(lang,p)
   assert(html.includes(`<html lang="${lang}" dir="${lang==='fa'?'rtl':'ltr'}"`), `Wrong language: ${file}`)
-  assert(/<h1[\s>]/.test(html), `Missing prerendered heading: ${file}`)
+  assert.equal((html.match(/<h1(?:\s|>)/g)||[]).length,1,`Expected one heading: ${file}`)
   assert(!html.includes('???'), `Corrupt localized content: ${file}`)
-  assert(html.includes('rel="canonical"'), `Missing canonical: ${file}`)
-  for(const l of ['fa','en','de','x-default']) assert(html.includes(`hreflang="${l}"`), `Missing alternate: ${file}`)
-  for(const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(match[1])
+  assert(html.includes(`rel="canonical" href="${meta.canonical}"`), `Wrong canonical: ${file}`)
+  const title=html.match(/<title>([^<]+)<\/title>/)?.[1]
+  assert(title&&!seenTitles.has(`${lang}:${title}`), `Missing or duplicate title: ${file}`)
+  seenTitles.add(`${lang}:${title}`)
+  assert.equal(/name="robots" content="[^"]*noindex/.test(html),meta.noindex,`Wrong indexing directive: ${file}`)
+  for(const {hreflang,href} of meta.alternates) {
+    const alternate=`rel="alternate" hreflang="${hreflang}" href="${href}"`
+    assert(html.includes(alternate), `Wrong HTML alternate: ${file} for ${hreflang}`)
+    assert(sitemapEntries.get(meta.canonical)?.includes(alternate), `Wrong sitemap alternate: ${file} for ${hreflang}`)
+    if(hreflang!=='x-default') {
+      const expectedPath=new URL(href).pathname
+      const links=html.match(/<a\b[^>]*>/g)||[]
+      assert(links.some(link=>link.includes(`href="${expectedPath}"`) && link.toLowerCase().includes(`hreflang="${hreflang}"`)), `Missing crawlable language navigation: ${file} for ${hreflang}`)
+      assert(routeSet.has(expectedPath),`Missing candidate page: ${expectedPath}`)
+    }
+  }
+  const ld=html.match(/<script type="application\/ld\+json" id="ld-json">([\s\S]*?)<\/script>/)
+  assert(ld,`Missing structured data: ${file}`)
+  assert(JSON.parse(ld[1])['@graph'].some(item=>item['@type']==='Person'),`Missing Person: ${file}`)
   for(const match of html.matchAll(/(?:src|href)="(\/(?:portfolio|og|cv|assets)\/[^"?#]+)"/g)) assert(fs.existsSync(path.join(root,'dist',decodeURIComponent(match[1]))), `Missing asset ${match[1]}`)
-  if(routeMeta(lang,p).noindex) assert(html.includes('noindex'), `Unsafe staging index: ${file}`)
+}
+for(const lang of ['en','fa','de']) {
+  const section=fs.readFileSync(`dist/${lang}/insights/index.html`,'utf8')
+  assert(section.includes(`href="/${lang}/insights/rag-retrieval-evaluation/"`),`Unlinked RAG article: ${lang}`)
 }
 const fa=fs.readFileSync('dist/fa/index.html','utf8')
 const responsive=JSON.parse(fs.readFileSync('src/data/responsive-images.json','utf8'))

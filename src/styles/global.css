@@ -394,12 +394,12 @@ html[lang='fa'] .split-mask { padding-bottom: 0.3em; margin-bottom: -0.3em; padd
   position: absolute; top: 3px; left: 3px; width: 36px; height: 32px; border-radius: 999px; background: var(--text);
   transform: translateX(calc(var(--i) * 36px)); transition: transform 0.5s var(--ease);
 }
-.lang button {
-  position: relative; width: 36px; height: 32px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; color: var(--muted);
+.lang a {
+  position: relative; display: grid; place-items: center; width: 36px; height: 32px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; color: var(--muted);
   transition: color 0.3s;
 }
-.lang button[lang='fa'] { font-family: 'Vazirmatn Variable', sans-serif; font-size: 0.85rem; }
-.lang button.is-active { color: var(--bg); }
+.lang a[lang='fa'] { font-family: 'Vazirmatn Variable', sans-serif; font-size: 0.85rem; }
+.lang a.is-active { color: var(--bg); }
 .theme-btn .icon { transition: transform 0.6s var(--ease); }
 .theme-btn:hover .icon { transform: rotate(40deg); }
 

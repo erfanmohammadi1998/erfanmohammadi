@@ -20,9 +20,9 @@ const pages = ['', 'about', 'projects', 'skills', 'resume', 'contact', 'ai-lab',
 
 const copy = {
   home: {
-    fa: ['عرفان محمدی | برنامه‌نویس بک‌اند پایتون و جنگو، متخصص SQL Server', 'عرفان محمدی، برنامه‌نویس و توسعه‌دهنده‌ی بک‌اند پایتون و جنگو و متخصص SQL Server با بیش از پنج سال سابقه در نرم‌افزار سازمانی، ERP، API و هوش مصنوعی.'],
-    en: ['Erfan Mohammadi | Python & Django Backend Developer, SQL Server Specialist', 'Erfan Mohammadi is a Python/Django backend developer and SQL Server specialist with 5+ years building enterprise software, ERP modules, REST APIs and AI features.'],
-    de: ['Erfan Mohammadi | Python- & Django-Backend-Entwickler, SQL-Server-Spezialist', 'Erfan Mohammadi ist Python/Django-Backend-Entwickler und SQL-Server-Spezialist mit über 5 Jahren Erfahrung in Unternehmenssoftware, ERP, REST-APIs und KI-Lösungen.'],
+    fa: ['عرفان محمدی | توسعه‌دهنده بک‌اند پایتون و مهندس هوش مصنوعی', 'نمونه‌کارهای عرفان محمدی در توسعه بک‌اند با پایتون و جنگو، طراحی REST API، نرم‌افزار سازمانی و ساخت دستیار اسناد با RAG و PostgreSQL.'],
+    en: ['Erfan Mohammadi | Python Backend & Applied AI Engineer', 'Explore Erfan Mohammadi’s Python and Django backends, REST APIs and ERP case studies, including a document assistant with RAG and PostgreSQL.'],
+    de: ['Erfan Mohammadi | Python-Backend-Entwickler & KI-Engineer', 'Projekte von Erfan Mohammadi zu Python, Django, REST-APIs und ERP-Software, darunter ein KI-Dokumentenassistent mit RAG und PostgreSQL.'],
   },
   about: {
     fa: ['درباره عرفان محمدی | سوابق کاری و تحصیلات توسعه‌دهنده بک‌اند', 'درباره‌ی عرفان محمدی، برنامه‌نویس بک‌اند پایتون و جنگو و کارشناس پایگاه داده‌ی SQL Server در تهران: سوابق کاری، تحصیلات، دوره‌های تخصصی و زبان‌ها.'],
@@ -52,15 +52,13 @@ const copy = {
 }
 
 for (const lang of supportedLangs) {
-  const name = profile.name[lang], role = profile.role[lang]
-  copy.home[lang] = [`${name} | ${role}`, v2Copy(lang).seoHome]
+  const name = profile.name[lang]
   copy['ai-lab'] ||= {}; copy.architecture ||= {}
-  for (const key of ['about', 'resume', 'skills', 'contact']) { copy[key][lang][0] = `${translations[lang].nav[key]} | ${name} | ${role}` }
   copy['ai-lab'][lang] = [`${translations[lang].nav['ai-lab']} | ${name}`, v2Copy(lang).labIntro]
   copy.architecture[lang] = [`${translations[lang].nav.architecture} | ${name}`, v2Copy(lang).architectureNote]
 }
 
-for (const [page, content] of Object.entries(contentPages)) copy[page] = Object.fromEntries(supportedLangs.map(lang => [lang, [`${content.title[lang]} | ${profile.name[lang]}`, content.lead[lang]]]))
+for (const [page, content] of Object.entries(contentPages)) copy[page] = Object.fromEntries(supportedLangs.map(lang => [lang, [`${content.title[lang]} | ${profile.name[lang]}`, clip(content.lead[lang])]]))
 
 for (const [key, slug] of Object.entries(labSlugs)) copy[`ai-lab/${slug}`] = Object.fromEntries(supportedLangs.map(lang => [lang, [`${labLessons[key][lang][0]} | ${profile.name[lang]}`, labLessons[key][lang][1]]]))
 
@@ -84,19 +82,8 @@ function clip(text, max = 158) {
   const s = String(text).replace(/\s+/g, ' ').trim()
   if (s.length <= max) return s
   const cut = s.slice(0, max - 1)
-  return `${cut.slice(0, cut.lastIndexOf(' '))}…`
+  return `${cut.slice(0, cut.lastIndexOf(' ') > 0 ? cut.lastIndexOf(' ') : cut.length)}…`
 }
-
-// Every way people search for the name. Shown nowhere; read by search engines.
-export const nameVariants = [
-  'عرفان محمدی',
-  'Erfan Mohammadi',
-  'عرفان محمدی برنامه‌نویس',
-  'عرفان محمدی برنامه نویس',
-  'عرفان محمدی ششکل',
-  'Erfan Mohammadi developer',
-  'Erfan Mohammadi Python',
-]
 
 function person(lang) {
   return {
@@ -124,7 +111,7 @@ function person(lang) {
       skills: 'AI Engineering, RAG, LLM applications, Python, Django, REST APIs, Microsoft SQL Server, PostgreSQL',
     },
     worksFor: { '@type': 'Organization', name: 'Houshiva', url: profile.links.houshiva },
-    sameAs: [profile.links.github, profile.links.linkedin, profile.links.houshiva],
+    sameAs: [profile.links.github, profile.links.linkedin],
   }
 }
 
@@ -229,7 +216,7 @@ export function routeMeta(lang, rawPath = '') {
         mainEntity: { '@id': `${SITE}/#person` },
       })
     }
-    if (path === 'insights/retrieval-and-generation') { graph.push({ '@type': 'TechArticle', headline: contentPages[path].title[lang], description, inLanguage: lang, url: urlFor(lang, path), author: { '@id': `${SITE}/#person` }, mainEntityOfPage: urlFor(lang, path) }) }
+    if (path.startsWith('insights/')) { graph.push({ '@type': 'TechArticle', headline: contentPages[path].title[lang], description, inLanguage: lang, url: urlFor(lang, path), author: { '@id': `${SITE}/#person` }, mainEntityOfPage: urlFor(lang, path) }) }
     if (path === 'contact') {
       graph.push({ '@type': 'ContactPage', url: urlFor(lang, path), name: title, inLanguage: lang, about: { '@id': `${SITE}/#person` } })
     }
@@ -258,18 +245,8 @@ export function routeMeta(lang, rawPath = '') {
     noindex,
     locale: locales[lang],
     altLocales: supportedLangs.filter((l) => l !== lang).map((l) => locales[l]),
-    keywords: keywordsFor(lang),
     jsonLd: { '@context': 'https://schema.org', '@graph': graph },
   }
-}
-
-function keywordsFor(lang) {
-  const base = {
-    fa: ['برنامه‌نویس بک‌اند', 'برنامه‌نویس پایتون', 'برنامه‌نویس جنگو', 'متخصص SQL Server', 'طراحی نرم‌افزار سازمانی', 'ERP'],
-    en: ['backend developer', 'Python developer', 'Django developer', 'SQL Server specialist', 'enterprise software', 'ERP'],
-    de: ['Backend-Entwickler', 'Python-Entwickler', 'Django-Entwickler', 'SQL-Server-Spezialist', 'Unternehmenssoftware', 'ERP'],
-  }
-  return [...nameVariants, ...base[lang]].join(', ')
 }
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -280,7 +257,6 @@ export function headTags(m) {
     `<title>${esc(m.title)}</title>`,
     `<meta name="description" content="${esc(m.description)}" />`,
     `<meta name="robots" content="${m.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}" />`,
-    `<meta name="keywords" content="${esc(m.keywords)}" />`,
   ]
   if (m.canonical) tags.push(`<link rel="canonical" href="${m.canonical}" />`)
   for (const a of m.alternates) tags.push(`<link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" />`)
@@ -325,11 +301,21 @@ export function applyHead(m) {
   meta('property', 'og:description', m.description)
   meta('property', 'og:type', m.type)
   meta('property', 'og:image', m.image)
+  meta('property', 'og:image:alt', m.imageAlt)
+  meta('property', 'og:site_name', profile.name[m.lang])
+  head.querySelectorAll('meta[property="og:locale:alternate"]').forEach(el => el.remove())
+  for (const locale of m.altLocales) {
+    const el = document.createElement('meta')
+    el.setAttribute('property', 'og:locale:alternate')
+    el.content = locale
+    head.appendChild(el)
+  }
   meta('property', 'og:locale', m.locale)
   meta('name', 'twitter:title', m.title)
   meta('name', 'twitter:description', m.description)
   meta('name', 'twitter:image', m.image)
   if (m.canonical) meta('property', 'og:url', m.canonical)
+  else head.querySelector('meta[property="og:url"]')?.remove()
 
   let canonical = head.querySelector('link[rel="canonical"]')
   if (m.canonical) {
