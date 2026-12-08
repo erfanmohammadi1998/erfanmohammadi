@@ -117,7 +117,9 @@ export default function Contact() {
             <div className="socials">
               <a href={profile.links.linkedin} target="_blank" rel="noreferrer"><Icon name="linkedin" size={18} /> LinkedIn</a>
               <a href={profile.links.github} target="_blank" rel="noreferrer"><Icon name="github" size={18} /> GitHub</a>
-              <a href={profile.links.houshiva} target="_blank" rel="noreferrer"><Icon name="globe" size={18} /> {C.houshiva}: houshiva.ir</a>
+              <a href={lang === 'fa' ? 'https://houshiva.ir/contact/' : profile.links.houshiva} target="_blank" rel="noreferrer">
+                <Icon name="globe" size={18} /> {lang === 'fa' ? 'درخواست مشاوره از هوشیوا' : `${C.houshiva}: houshiva.ir`}
+              </a>
             </div>
           </Reveal>
         </aside>
