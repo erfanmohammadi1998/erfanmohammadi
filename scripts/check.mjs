@@ -36,6 +36,8 @@ for(const {lang,path:p} of routes){
   for(const match of html.matchAll(/(?:src|href)="(\/(?:portfolio|og|cv|assets)\/[^"?#]+)"/g)) assert(fs.existsSync(path.join(root,'dist',decodeURIComponent(match[1]))), `Missing asset ${match[1]}`)
 }
 for(const lang of ['en','fa','de']) {
+  const lab=fs.readFileSync(`dist/${lang}/ai-lab/rag-playground/index.html`,'utf8')
+  assert(lab.includes('class="document-workbench" data-nosnippet=""'),`RAG sample must stay out of search snippets: ${lang}`)
   const section=fs.readFileSync(`dist/${lang}/insights/index.html`,'utf8')
   assert(section.includes(`href="/${lang}/insights/rag-retrieval-evaluation/"`),`Unlinked RAG article: ${lang}`)
 }

@@ -127,7 +127,8 @@ export default function EngineeringLab() {
         <div className="experiment-header"><div><span className={`mode-label mode-${mode}`}>{C[mode]}</span><h2>{C[tab]}</h2></div><p>{E.descriptions[tab]}</p></div>
         {!semanticLesson && E.examples[tab] && <div className="example-questions"><span>{E.tryExample}</span>{E.examples[tab].map(value => <button type="button" key={value} disabled={busy} onClick={() => useExample(value)}>{value}</button>)}</div>}
 
-        {tab === 'rag' && <div className="document-workbench">
+        {/* The sample document is a demo input, not a search-result excerpt. */}
+        {tab === 'rag' && <div className="document-workbench" data-nosnippet="">
           <label className="field-label" id="rag-document">{C.document}<textarea maxLength={20000} rows={6} disabled={busy} value={document} onChange={event => { setDocument(event.target.value); setChunks([]); clearResult() }}/></label>
           <div className="chunk-actions"><button className="btn btn-ghost" disabled={!document.trim() || busy} onClick={() => { setChunks(chunkText(document, 60, 10)); clearResult() }}>{C.chunk}</button><span>{C.chunks}: {chunks.length}</span></div>
           {chunks.length > 0 && <details className="experiment-details"><summary>{C.chunks} ({chunks.length})</summary><ol className="source-list">{chunks.map((text,i) => <li key={i}><strong>{C.chunks} {i + 1}</strong><p>{text}</p></li>)}</ol></details>}
